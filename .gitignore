@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Données du Hi!ckathon (ne jamais pousser)
+data/
+*.csv
+*.parquet
+
+# macOS
+.DS_Store
