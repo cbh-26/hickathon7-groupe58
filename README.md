@@ -1,5 +1,5 @@
 # hickathon7-groupe58
-Hi!ckathon #7 â€“ IA &amp; Democratie
+Hi!ckathon #7 – IA & Démocratie
 
 The present code is developed during a contest called « HI!CKATHON » 
 organized at the request of HEC Paris and Institut Polytechnique de 
