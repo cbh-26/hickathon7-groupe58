@@ -1,0 +1,16 @@
+# Données confidentielles du concours : NE JAMAIS les pousser
+data/*
+!data/README.md
+*.csv
+*.xlsx
+*.parquet
+*.zip
+
+# Sorties
+outputs/
+*.joblib
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
