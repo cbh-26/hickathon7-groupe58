@@ -374,6 +374,7 @@ const CONFIG = {
   model: "",
   speeches: "372,812",
   members: [
+    { name: "Fatimetou Narjah", role: "" },
     { name: "Danaé Deleest", role: "" },
     { name: "Jérôme Lin", role: "" },
     { name: "Ludivine Quartier", role: "" },
@@ -422,7 +423,7 @@ function drawHemi(){
   chambers.forEach((p,k)=>{const a=Math.PI-(k+.5)/np*Math.PI,lx=cx+(Rr+16)*Math.cos(a),ly=cyy-(Rr+16)*Math.sin(a);
     const anc=Math.cos(a)>.2?"start":Math.cos(a)<-.2?"end":"middle",v=L.find(r=>r[0]==p)[1];
     labels+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" style="fill:${PC[p]};font-weight:700">${esc(small?ps(p):pn(p))}</text><text x="${lx.toFixed(1)}" y="${(ly+17).toFixed(1)}" text-anchor="${anc}" style="fill:var(--ink);font-weight:600">${p=="assemblee"?(small?"ref.":"reference"):f(v)+" SD"}</text>`});
-  hemi.innerHTML=`<g id="seats">${seats.map((d,i)=>{const v=L.find(r=>r[0]==d.p)[1],t=((heatH(v)-mu)/m*.85+d.z+1)/2;return `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${sr}" fill="${ramp(t)}" style="${reduce?"":`opacity:0;animation:fadeIn .5s ${(d.k*0.8).toFixed(2)}s forwards`}"/>`}).join("")}</g>${labels}<text x="${cx}" y="${cyy-r0*.45}" text-anchor="middle" style="font:800 ${small?18:40}px Archivo,sans-serif;fill:var(--ink)">${S.h=="f"?"Fever":S.h=="a"?"Arousal":"Valence"}</text>${small?"":`<text x="${cx}" y="${cyy-6}" text-anchor="middle">level vs Assemblée, NRC</text>`}`;
+  hemi.innerHTML=`<g id="seats">${seats.map((d,i)=>{const v=L.find(r=>r[0]==d.p)[1],t=((heatH(v)-mu)/m*.85+d.z+1)/2;return `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${sr}" fill="${ramp(t)}" style="${reduce?"":`opacity:0;animation:fadeIn .5s ${(d.k*0.8).toFixed(2)}s forwards`}"/>`}).join("")}</g>${labels}<text x="${cx}" y="${cyy-r0*.45}" text-anchor="middle" style="font:800 ${small?18:40}px Archivo,sans-serif;fill:var(--ink)">${S.h=="f"?"Fever":S.h=="a"?"Arousal":"Valence"}</text>${small?"":`<text x="${cx}" y="${cyy-6}" text-anchor="middle">gap to the Assemblée nationale, measured with the NRC lexicon</text>`}`;
   const top=[...L].sort((a,b)=>heatH(b[1])-heatH(a[1]));
   $("legLo").textContent=S.h=="v"?"More positive":"Calmer";$("legHi").textContent=S.h=="v"?"More negative":"Hotter";
   $("tkHemi").textContent=S.h=="f"?"→ The Assemblée nationale runs the highest fever of the four; the US Congress and the Sénat the lowest.":S.h=="a"?"→ The US Congress and the UK Commons are the most intense chambers, the Sénat by far the calmest.":"→ The US Congress speaks in the most positive tone, half a standard deviation above the Assemblée; the Sénat is slightly more negative still.";
