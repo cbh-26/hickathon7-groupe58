@@ -261,8 +261,10 @@ footer{font-size:14px;color:var(--soft)}
   <div class="head"><div><h2>Test your own speech</h2>
   <p>Paste a speech in English and see where it falls on the same emotion map as the four parliaments. The score uses the same lexicon rule as our analysis and runs entirely in your browser: nothing is sent or stored.</p></div>
   <a class="ofig" href="test-speech/test_discours.html" target="_blank" rel="noopener" style="text-decoration:none">Open in a new tab</a></div>
-  <iframe src="test-speech/test_discours.html" title="Test your own speech" loading="lazy" style="width:100%;height:1150px;border:0;border-radius:14px;background:var(--panel)"></iframe>
-  <p class="sub" style="margin-top:8px">The NRC VAD lexicon cannot be redistributed under its license, so the tester asks you to load the official file from its author's page (free for research and education). It is read locally in your browser.</p>
+  <iframe id="tysFrame" src="test-speech/test_discours.html" title="Test your own speech" scrolling="no" style="width:100%;height:640px;border:0;display:block"></iframe>
+  <script>(function(){const fr=document.getElementById("tysFrame");function fit(){try{const d=fr.contentDocument;if(!d||!d.body)return;const h=d.documentElement.scrollHeight;fr.style.height=Math.max(h,300)+"px"}catch(e){}}
+  fr.addEventListener("load",()=>{fit();try{const d=fr.contentDocument;new ResizeObserver(fit).observe(d.body);d.addEventListener("input",fit);d.addEventListener("click",()=>setTimeout(fit,50))}catch(e){}});window.addEventListener("resize",fit)})();</script>
+  
 </div></section>
 
 <section class="band sec" id="method"><div class="wrap">
