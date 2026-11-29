@@ -39,14 +39,14 @@ nav b{font-family:Archivo,sans-serif;font-weight:800;white-space:nowrap;margin-r
 .navl{display:flex;gap:18px;flex-wrap:wrap}
 nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:8px 0}
 nav a:hover,nav a:focus-visible{color:var(--ink)}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:12px}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:12px}
 .lede{color:var(--soft);font-size:17px;margin-top:14px}
 .lede b{color:var(--ink);font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
-.kpi{border-top:3px solid var(--ink);padding-top:8px}
-.kpi strong{display:block;font:800 clamp(22px,2.2vw,32px)/1.05 Archivo,sans-serif;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.kpi{border-left:3px solid var(--ink);padding:2px 0 2px 14px;display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:4px 16px;align-items:baseline}
+.kpi strong{display:block;font:800 clamp(22px,2.2vw,28px)/1.1 Archivo,sans-serif;white-space:nowrap}
 .kpi span{font-size:14px;color:var(--soft);display:block}
-.kpi.hot{border-color:var(--hot)}.kpi.hot strong{color:var(--hot)}
+.kpi.hot{border-left-color:var(--hot)}.kpi.hot strong{color:var(--hot)}
 .hemi{min-height:clamp(260px,32vw,400px);background:radial-gradient(60% 70% at 50% 100%,var(--glow),transparent 70%)}
 .player{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px;justify-content:space-between}
 button{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
@@ -127,7 +127,7 @@ footer{font-size:14px;color:var(--soft)}
 .lb figcaption a{color:#17131a}
 .lb .x{background:#17131a;color:#fff;border-color:#17131a}
 @media(max-width:900px){.top,.grid2,.grid2.w,.team{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 18px 34px}.stop::before{top:0;bottom:0;left:8px;width:3px;height:auto;right:auto}.stop::after{top:0}.stop:last-child::before{display:none}}
-@media(max-width:600px){.navl{display:none}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpis .kpi:last-child{grid-column:1/-1}.hemi{min-height:220px}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em;font-size:14px}table.map{font-size:12px}table.map td{padding:8px 2px}}
+@media(max-width:600px){.navl{display:none}.kpi{grid-template-columns:minmax(0,1fr)}.hemi{min-height:220px}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em;font-size:14px}table.map{font-size:12px}table.map td{padding:8px 2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -457,8 +457,8 @@ function writeStatic(){
   $("brand").textContent=CONFIG.project;$("teamName").textContent=CONFIG.team;
   $("people").innerHTML=CONFIG.members.map(m=>`<li><strong>${esc(m.name)}</strong>${m.role?`<span>${esc(m.role)}</span>`:""}</li>`).join("");
   const L=CONFIG.links;$("links").innerHTML=[["paper","Scientific paper"],["whitebook","White Book"],["video","Video"],["code","Code on GitHub"]].filter(([k])=>L[k]).map(([k,t])=>`<a href="${esc(L[k])}">${t}</a>`).join("");
-  $("kpis").innerHTML=[["Global","arousal: the topic explains intensity more than any chamber-specific block","hot"],["Institutional","valence: negativity depends on the chamber",""],["Undecided","fever index: the two forces cancel out",""]].map(k=>`<div class="kpi ${k[2]}"><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join("");
-  $("specs").innerHTML=[["Speeches scored","372,812"],["Compared, 2007–2019","149,572"],["Parliaments",4],["Topics",10],["Leaderboard score",CONFIG.score]].filter(x=>x[1]).map(s=>`<div><span>${s[0]}</span><strong>${esc(s[1])}</strong></div>`).join("");
+  $("kpis").innerHTML=[["Global","Arousal: intensity follows the topic","hot"],["Institutional","Valence: negativity depends on the chamber",""],["Undecided","Fever index: the two forces cancel out",""]].map(k=>`<div class="kpi ${k[2]}"><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join("");
+  $("specs").innerHTML=[["Speeches scored","372,812"],["Years covered","1988–2026"],["Common window (all 4 parliaments)","2007–2019"],["Speeches in that window","149,572"],["Parliaments",4],["Topics",10],["Leaderboard score",CONFIG.score]].filter(x=>x[1]).map(s=>`<div><span>${s[0]}</span><strong>${esc(s[1])}</strong></div>`).join("");
 }
 
 /* ---------- lightbox ---------- */
