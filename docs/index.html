@@ -154,8 +154,13 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band sec" id="direction"><div class="wrap">
   <div class="head"><div><h2>More intense and more positive, not more feverish</h2>
   <p><b style="color:var(--ink)">How to read.</b> Each arrow follows one chamber across four periods, from ≤2007 to 2020+, with larger dots for later periods. Right means a more positive tone, up means more intense. The red corner is the fever zone: more intense and more negative. Each chamber is centred on its own average.</p></div></div>
+  <div class="player" style="justify-content:flex-start;margin:0 0 8px">
+    <button type="button" id="tPlay">Play</button>
+    <input type="range" id="tPer" min="0" max="3" step="1" value="3" aria-label="Period" style="flex:1 1 220px;accent-color:var(--hot);height:44px">
+    <strong id="tLab" style="font:800 22px Archivo,sans-serif;min-width:6em;white-space:nowrap"></strong>
+  </div>
   <div class="fig" style="min-height:460px"><svg id="traj"></svg><div class="tip" id="trajTip"></div></div>
-  <p class="take">→ Three chambers climb to the upper right: they became more intense and more positive at the same time. Only the Assemblée nationale turns into the fever zone after 2020.</p>
+  <p class="take">→ Move the slider to follow each chamber. Three climb to the upper right: they became more intense and more positive at the same time. Only the Assemblée nationale turns into the fever zone after 2020.</p>
   <p class="why"><b>Why it matters.</b> "Rising emotion" is not the same as rising fever. Most of the change is a livelier, more upbeat style; the French lower house is the exception, which fits a chamber without an absolute majority since 2022. That last point is our hypothesis, not a measured cause.</p>
   <button type="button" class="ofig" data-fig="01_fever_map.png">Our original figure</button> <button type="button" class="ofig" data-fig="02_fever_over_time.png">Fever index year by year</button>
   <div class="panel" style="margin-top:28px">
@@ -398,7 +403,7 @@ const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")})`;
 const ramp=t=>{t=Math.max(0,Math.min(1,t));return t<.5?mix(C.cool,C.mid,t*2):mix(C.mid,C.hot,(t-.5)*2)};
 
 /* state per chart */
-const S={h:"f",d:"a",t:"a",v:"model"};
+const S={h:"f",d:"a",t:"a",v:"model",p:3};
 
 /* ---------- hemicycle: levels (NRC) ---------- */
 const hemi=$("hemi");let seats=[];
@@ -434,15 +439,15 @@ function drawTraj(){
   o+=`<text x="${(L+W-Rm)/2}" y="${H-4}" text-anchor="middle">← more negative · valence · more positive →</text><text transform="translate(12 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">← calmer · arousal · more intense →</text>`;
   o+=`<defs>${chambers.map(p=>`<marker id="ar-${p}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${PC[p]}"/></marker>`).join("")}</defs>`;
   const ends=[];
-  chambers.forEach((p,ci)=>{const pts=R.trajectory[p].map((q,i)=>q&&{x:q[0],y:q[1],i}).filter(Boolean);
+  chambers.forEach((p,ci)=>{const pts=R.trajectory[p].map((q,i)=>q&&i<=S.p&&{x:q[0],y:q[1],i}).filter(Boolean);if(!pts.length)return;
     const d="M"+pts.map(q=>X(q.x).toFixed(1)+","+Y(q.y).toFixed(1)).join("L");
-    o+=`<path d="${d}" fill="none" stroke="${PC[p]}" stroke-width="2.5" marker-end="url(#ar-${p})" pathLength="100" style="${reduce?"":`stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.6s ${(ci*0.3).toFixed(1)}s forwards`}"/>`;
+    o+=`<path d="${d}" fill="none" stroke="${PC[p]}" stroke-width="2.5" ${pts.length>1?`marker-end="url(#ar-${p})"`:""} style="transition:all .3s"/>`;
     pts.forEach(q=>{o+=`<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="${3+q.i*2}" fill="${PC[p]}" stroke="var(--bg)" stroke-width="1.5" data-p="${p}" data-i="${q.i}"/>`});
     const e=pts[pts.length-1];ends.push({p,x:X(e.x),y:Y(e.y)})});
   if(!small){ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
     for(const e of ends)o+=`<text x="${W-Rm+14}" y="${e.y+4}" style="fill:${PC[e.p]};font-weight:700">${esc({assemblee:"Assemblée",senat:"Sénat",uk_commons:"UK Commons",us_congress:"US Congress"}[e.p])}</text>`}
   else{o+=`<text x="${L+6}" y="${H-B-8}">${chambers.map(p=>ps(p)).join(" · ")}</text>`}
-  svg.innerHTML=o;
+  svg.innerHTML=o;$("tLab").textContent=R.trajectory.periods[S.p];$("tPer").value=S.p;
   svg.onmousemove=e=>{const c=e.target.closest("circle[data-p]");if(!c){tip.style.opacity=0;return}const p=c.dataset.p,i=+c.dataset.i,q=R.trajectory[p][i],b=svg.getBoundingClientRect();
     tip.textContent=`${ps(p)} · ${R.trajectory.periods[i]}: valence ${f(q[0],3)}, arousal ${f(q[1],3)}`;tip.style.opacity=1;tip.style.left=Math.max(4,Math.min(e.clientX-b.left+12,b.width-tip.offsetWidth-4))+"px";tip.style.top=(e.clientY-b.top-34)+"px"};
   svg.onmouseleave=()=>tip.style.opacity=0;
@@ -509,7 +514,7 @@ function drawMethod(){
   $("valid").innerHTML=R.validity.map(r=>`<div class="row"><span class="lab">${esc(ps(r[0]))}</span><span>${[[r[1],"var(--val)"],[r[2],"var(--aro)"]].map(([v,c])=>`<span class="track" style="display:block;height:12px;margin:3px 0"><span class="bar" style="top:1px;height:10px;left:0;width:${v*100}%;background:${c}"></span></span>`).join("")}</span><span class="val" style="font-size:13px;line-height:18px">${r[1].toFixed(2)}<br>${r[2].toFixed(2)}</span></div>`).join("");
   const mx=Math.max(...R.exclamation.map(r=>r[1]));
   $("excl").innerHTML=R.exclamation.map(r=>`<div class="row"><span class="lab">${esc(ps(r[0]))}</span><span class="track"><span class="bar" style="left:0;width:${Math.max(.6,r[1]/mx*100)}%;background:${PC[r[0]]}"></span></span><span class="val">${r[1]}%</span></div>`).join("");
-  $("specs").innerHTML=[["Speeches analysed",CONFIG.speeches],["Chambers",chambers.length],["Topics",10],["Years","1988–2026"],["Leaderboard score",CONFIG.score],["Model",CONFIG.model]].filter(x=>x[1]).map(s=>`<div><span>${s[0]}</span><strong>${esc(s[1])}</strong></div>`).join("");
+  $("specs").innerHTML=[["Speeches analysed",CONFIG.speeches],["Parliaments",chambers.length],["Topics",10],["Years","1988–2026"],["Leaderboard score",CONFIG.score],["Model",CONFIG.model]].filter(x=>x[1]).map(s=>`<div><span>${s[0]}</span><strong>${esc(s[1])}</strong></div>`).join("");
 }
 
 /* ---------- static text ---------- */
@@ -534,7 +539,11 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("lb").classList.co
 /* ---------- boot ---------- */
 const st=document.createElement("style");st.textContent="@keyframes fadeIn{to{opacity:1}}@keyframes draw{to{stroke-dashoffset:0}}";document.head.append(st);
 readColours();writeStatic();drawMethod();drawLevers();drawShocks();drawDecomp();drawTopics();drawVerdict();drawHemi();drawTraj();
-bindSeg("h","h",drawHemi);bindSeg("d","d",drawDecomp);bindSeg("t","t",drawTopics);bindSeg("v","v",drawVerdict);
+bindSeg("h","h",drawHemi);
+let tAnim;$("tPer").addEventListener("input",e=>{clearInterval(tAnim);S.p=+e.target.value;drawTraj()});
+function tPlay(){clearInterval(tAnim);S.p=0;drawTraj();if(reduce){S.p=3;drawTraj();return}tAnim=setInterval(()=>{if(S.p>=3){clearInterval(tAnim);return}S.p++;drawTraj()},900)}
+$("tPlay").addEventListener("click",tPlay);
+const tio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){tio.disconnect();tPlay()}},{threshold:.4});tio.observe($("traj"));bindSeg("d","d",drawDecomp);bindSeg("t","t",drawTopics);bindSeg("v","v",drawVerdict);
 const ro=new ResizeObserver(()=>{drawHemi();drawTraj()});ro.observe(hemi);ro.observe($("traj"));
 }
 </script>
