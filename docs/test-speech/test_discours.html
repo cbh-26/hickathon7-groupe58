@@ -1,0 +1,298 @@
+<!doctype html>
+<!--
+  The present code is developed during a contest called « HI!CKATHON » organized at the
+  request of HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center.
+  License: GNU Lesser General Public License v3 (LGPL-3.0)
+
+  "Test your own speech" widget. 100% in the browser: no server, no API, nothing stored.
+  Needs two files next to it (same folder):
+    - references_chambres.json  (chamber aggregates, safe to publish)
+    - nrc_vad_emotional.json    (lexicon subset; publish ONLY with the lexicon author's permission)
+  If the lexicon file is absent, the visitor can load the official NRC-VAD .txt file themselves.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Test your own speech</title>
+<style>
+  .tys { --bg:#0d0b10; --fg:#f4eff2; --muted:#a79fa8; --line:#2a2530; --card:#16131a;
+         --hot:#ff4d61; --cool:#5c9be6; --you:#ffffff; --accent:#ff4d61;
+         font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg);
+         background:var(--bg); max-width: 860px; margin: 0 auto; padding: 16px; line-height:1.45; box-sizing:border-box; }
+  .tys * { box-sizing:border-box; }
+  .tys h2 { margin:0 0 4px; font-size:1.5rem; }
+  .tys .sub { color:var(--muted); margin:0 0 14px; }
+  .tys textarea { width:100%; min-height:170px; padding:12px; font:inherit; color:var(--fg); background:var(--card);
+                  border:1px solid var(--line); border-radius:10px; resize:vertical; }
+  .tys .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+  .tys button { font:inherit; font-weight:600; padding:10px 18px; border-radius:10px; border:0; cursor:pointer;
+                background:var(--accent); color:#fff; }
+  .tys button.ghost { background:transparent; color:var(--fg); border:1px solid var(--line); font-weight:500; }
+  .tys button:disabled { opacity:.5; cursor:default; }
+  .tys .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0; }
+  .tys .grid { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+  @media (max-width: 640px) { .tys .grid { grid-template-columns: 1fr; } }
+  .tys .big { font-size:2.2rem; font-weight:700; line-height:1.1; }
+  .tys .muted { color:var(--muted); font-size:.92rem; }
+  .tys .bar { height:10px; border-radius:5px; background:linear-gradient(90deg,var(--cool),#3b3540,var(--hot)); position:relative; margin:10px 0 4px; }
+  .tys .bar i { position:absolute; top:-5px; width:4px; height:20px; background:var(--you); border-radius:2px; transform:translateX(-2px); }
+  .tys ol { margin:6px 0 0; padding-left:22px; }
+  .tys li { margin:3px 0; }
+  .tys .tag { font-size:.8rem; padding:1px 7px; border-radius:20px; color:#fff; margin-left:6px; }
+  .tys svg { width:100%; height:auto; display:block; }
+  .tys svg text { fill:var(--muted); font-size:12px; }
+  .tys .disc { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line); padding-top:10px; margin-top:16px; }
+  .tys .warn { color:var(--hot); }
+  .tys a { color:inherit; }
+  .tys #tys-loader { display:none; }
+</style>
+</head>
+<body style="margin:0;background:#0d0b10">
+
+<section class="tys" id="tys">
+  <h2>Test your own speech</h2>
+  <p class="sub">Paste a speech in English. We place it on the same emotion map as four parliaments.</p>
+
+  <div class="card" id="tys-loader">
+    <b>One step first:</b> the word lexicon is not hosted on this site (its license forbids redistribution).
+    Download the <a href="https://saifmohammad.com/WebPages/nrc-vad.html" target="_blank" rel="noopener">NRC VAD Lexicon</a>
+    (free for research and education), unzip it, then choose the English file <code>NRC-VAD-Lexicon.txt</code> below.
+    It is read in your browser only.
+    <div class="row"><input type="file" id="tys-file" accept=".txt,.json,.tsv" multiple></div>
+    <div class="muted" id="tys-loadmsg"></div>
+  </div>
+
+  <textarea id="tys-text" placeholder="e.g. This government has failed our families. Prices are soaring, hospitals are collapsing, and you dare to tell us everything is fine? It is a disgrace!"></textarea>
+  <div class="row">
+    <button id="tys-go" disabled>Analyze</button>
+    <button class="ghost" id="tys-ex1">Try a heated example</button>
+    <button class="ghost" id="tys-ex2">Try a calm example</button>
+    <span class="muted" id="tys-status">Loading…</span>
+  </div>
+
+  <div id="tys-out" style="display:none">
+    <div class="grid">
+      <div class="card">
+        <div class="muted">Fever index</div>
+        <div class="big" id="tys-fever">–</div>
+        <div class="bar"><i id="tys-marker"></i></div>
+        <div class="muted" style="display:flex;justify-content:space-between"><span>calm</span><span>heated</span></div>
+        <p id="tys-pct" style="margin:8px 0 0"></p>
+      </div>
+      <div class="card">
+        <div class="muted">Words that weigh most</div>
+        <ol id="tys-words"></ol>
+      </div>
+    </div>
+    <div class="card">
+      <div class="muted">Valence (negative → positive) × Arousal (calm → intense)</div>
+      <svg id="tys-chart" viewBox="0 0 640 400" role="img" aria-label="Scatter plot of your speech against the four chambers"></svg>
+      <p class="muted" id="tys-info" style="margin:4px 0 0"></p>
+    </div>
+  </div>
+
+  <p class="disc">
+    Indicative score based on a word lexicon; one text is not a parliament. Nothing is stored.<br>
+    Method: words from the NRC VAD Lexicon with a score below 0.4 or above 0.6 are averaged; valence is
+    reversed after a negation (not, no, never, n't…) in the 3 previous words. Fever = (z(arousal) − z(valence)) / √2.
+    French chambers are placed from the English translation of their speeches.<br>
+    Lexicon: Saif M. Mohammad, <a href="https://saifmohammad.com/WebPages/nrc-vad.html" target="_blank" rel="noopener">NRC VAD Lexicon</a>,
+    National Research Council Canada (Mohammad, ACL 2018; arXiv:2503.23547, 2025). Non-commercial research and educational use.
+  </p>
+</section>
+
+<script>
+(function () {
+  "use strict";
+  // ---- settings: must stay identical to the Colab cell (cellule_colab_export_test_discours.py)
+  var LOW = 0.4, HIGH = 0.6, NEG_WINDOW = 3, MIN_WORDS = 5;
+  var NEGATIONS = { not: 1, no: 1, never: 1, nor: 1, cannot: 1 };
+  var COLORS = { assemblee: "#5b9cf0", senat: "#ff7a45", uk_commons: "#33c49c", us_congress: "#f2c230" };
+  var SHORT = { assemblee: "FR Assembly", senat: "FR Senate", uk_commons: "UK Commons", us_congress: "US Congress" };
+  var EXAMPLES = [
+    "This is a disgrace! The government has betrayed working families. Prices are soaring, hospitals are collapsing, " +
+    "and the minister dares to tell us there is no crisis. Shame on you. People are angry, they are afraid, and they will not forgive this failure.",
+    "I thank the honourable member for her question. We have worked together with all parties to improve the support " +
+    "available to families, and I am pleased to report steady progress. I hope we can continue this useful cooperation in committee."
+  ];
+
+  var LEX = null, REFS = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function isNegation(t) { return NEGATIONS[t] === 1 || t.slice(-3) === "n't"; }
+  function tokenize(text) { return (text.toLowerCase().replace(/’/g, "'").match(/[a-z]+(?:'[a-z]+)?/g) || []); }
+  function mean(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return a.length ? s / a.length : NaN; }
+
+  /** Lexicon score of a text: same rule as noter() in the Colab cell. */
+  function score(text) {
+    var toks = tokenize(text), vals = [], aros = [], hits = [], n = 0;
+    for (var i = 0; i < toks.length; i++) {
+      var e = LEX[toks[i]];
+      if (!e) continue;
+      var v = e[0], a = e[1], vEmo = v < LOW || v > HIGH, aEmo = a < LOW || a > HIGH, neg = false;
+      if (vEmo) {
+        for (var j = Math.max(0, i - NEG_WINDOW); j < i; j++) if (isNegation(toks[j])) neg = true;
+        v = neg ? 1 - v : v; vals.push(v);
+      }
+      if (aEmo) aros.push(a);
+      if (vEmo || aEmo) { n++; hits.push({ w: toks[i], v: vEmo ? v : null, a: aEmo ? a : null, neg: neg }); }
+    }
+    return { valence: mean(vals), arousal: mean(aros), n: n, hits: hits, tokens: toks.length };
+  }
+
+  function fever(v, a) {
+    var g = REFS.global;
+    return ((a - g.arousal_mean) / g.arousal_sd - (v - g.valence_mean) / g.valence_sd) / Math.SQRT2;
+  }
+
+  /** Words ranked by their total push on the fever index (positive = heats, negative = cools). */
+  function topWords(hits) {
+    var g = REFS.global, acc = {};
+    hits.forEach(function (h) {
+      var c = 0;
+      if (h.a !== null) c += (h.a - g.arousal_mean) / g.arousal_sd;
+      if (h.v !== null) c -= (h.v - g.valence_mean) / g.valence_sd;
+      var k = h.w + (h.neg ? " (negated)" : "");
+      acc[k] = (acc[k] || 0) + c / Math.SQRT2;
+    });
+    return Object.keys(acc).map(function (k) { return { w: k, c: acc[k] }; })
+      .sort(function (x, y) { return Math.abs(y.c) - Math.abs(x.c); }).slice(0, 5);
+  }
+
+  function percentile(f) {
+    var p = REFS.global.fever_percentiles, k = 0;
+    while (k < p.length && f > p[k]) k++;
+    return k;   // share (in %) of parliamentary speeches with a lower fever index
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function drawChart(you) {
+    var W = 640, H = 400, L = 56, R = 20, T = 16, B = 46;
+    var pts = REFS.chambers.map(function (c) { return { x: c.valence_mean, y: c.arousal_mean, id: c.id, label: SHORT[c.id] || c.name }; });
+    var xs = pts.map(function (p) { return p.x; }).concat([you.valence]);
+    var ys = pts.map(function (p) { return p.y; }).concat([you.arousal]);
+    var g = REFS.global, padX = Math.max(g.valence_sd * 0.6, 0.02), padY = Math.max(g.arousal_sd * 0.6, 0.02);
+    var x0 = Math.max(0, Math.min.apply(null, xs) - padX), x1 = Math.min(1, Math.max.apply(null, xs) + padX);
+    var y0 = Math.max(0, Math.min.apply(null, ys) - padY), y1 = Math.min(1, Math.max.apply(null, ys) + padY);
+    var sx = function (v) { return L + (v - x0) / (x1 - x0) * (W - L - R); };
+    var sy = function (v) { return H - B - (v - y0) / (y1 - y0) * (H - T - B); };
+    var s = "";
+    // quadrant lines at the global means
+    s += '<line x1="' + sx(g.valence_mean) + '" x2="' + sx(g.valence_mean) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/>';
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(g.arousal_mean) + '" y2="' + sy(g.arousal_mean) + '" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/>';
+    s += '<rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="none" stroke="currentColor" stroke-opacity=".2"/>';
+    s += '<text x="' + (L + 6) + '" y="' + (T + 16) + '">tense &amp; negative</text>';
+    s += '<text x="' + (W - R - 6) + '" y="' + (T + 16) + '" text-anchor="end">intense &amp; positive</text>';
+    s += '<text x="' + (L + 6) + '" y="' + (H - B - 8) + '">calm &amp; negative</text>';
+    s += '<text x="' + (W - R - 6) + '" y="' + (H - B - 8) + '" text-anchor="end">calm &amp; positive</text>';
+    s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 10) + '" text-anchor="middle">Valence →</text>';
+    s += '<text transform="translate(16 ' + ((T + H - B) / 2) + ') rotate(-90)" text-anchor="middle">Arousal →</text>';
+    // ticks
+    for (var k = 0; k <= 4; k++) {
+      var tv = x0 + (x1 - x0) * k / 4, ta = y0 + (y1 - y0) * k / 4;
+      s += '<text x="' + sx(tv) + '" y="' + (H - B + 16) + '" text-anchor="middle">' + tv.toFixed(2) + '</text>';
+      s += '<text x="' + (L - 6) + '" y="' + (sy(ta) + 4) + '" text-anchor="end">' + ta.toFixed(2) + '</text>';
+    }
+    pts.forEach(function (p) {
+      var c = COLORS[p.id] || "#888";
+      s += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="8" fill="' + c + '"/>';
+      s += '<text x="' + (sx(p.x) + 12) + '" y="' + (sy(p.y) + 4) + '" style="fill:' + c + ';font-weight:600">' + esc(p.label) + '</text>';
+    });
+    var yx = sx(you.valence), yy = sy(you.arousal);
+    s += '<circle cx="' + yx + '" cy="' + yy + '" r="11" fill="none" stroke="currentColor" stroke-width="3"/>';
+    s += '<circle cx="' + yx + '" cy="' + yy + '" r="4" fill="currentColor"/>';
+    s += '<text x="' + yx + '" y="' + (yy - 16) + '" text-anchor="middle" style="fill:currentColor;font-weight:700;font-size:14px">Your speech</text>';
+    var svg = $("tys-chart"); svg.innerHTML = s; svg.style.color = getComputedStyle($("tys")).getPropertyValue("--you");
+  }
+
+  function analyze() {
+    var text = $("tys-text").value.trim(), r = score(text);
+    $("tys-out").style.display = "block";
+    if (r.n < MIN_WORDS || isNaN(r.valence) || isNaN(r.arousal)) {
+      $("tys-fever").textContent = "–"; $("tys-marker").style.left = "50%";
+      $("tys-pct").innerHTML = '<span class="warn">Not enough emotional words (' + r.n + " found, " + MIN_WORDS +
+        " needed). Try a longer text, in English.</span>";
+      $("tys-words").innerHTML = ""; $("tys-chart").innerHTML = ""; $("tys-info").textContent = "";
+      return;
+    }
+    var f = fever(r.valence, r.arousal), pct = percentile(f);
+    $("tys-fever").textContent = (f > 0 ? "+" : "") + f.toFixed(2);
+    $("tys-marker").style.left = pct + "%";
+    $("tys-pct").textContent = "More heated than " + pct + "% of the parliamentary speeches we analysed.";
+    $("tys-words").innerHTML = topWords(r.hits).map(function (t) {
+      var hot = t.c > 0;
+      return "<li><b>" + esc(t.w) + '</b><span class="tag" style="background:' + (hot ? "var(--hot)" : "var(--cool)") + '">' +
+        (hot ? "heats up" : "cools down") + "</span></li>";
+    }).join("");
+    drawChart(r);
+    var near = REFS.chambers.map(function (c) {
+      var d = Math.hypot((r.valence - c.valence_mean) / REFS.global.valence_sd, (r.arousal - c.arousal_mean) / REFS.global.arousal_sd);
+      return { n: c.name, d: d };
+    }).sort(function (a, b) { return a.d - b.d; })[0];
+    $("tys-info").textContent = "Valence " + r.valence.toFixed(3) + ", arousal " + r.arousal.toFixed(3) + " (" + r.n +
+      " emotional words out of " + r.tokens + "). Closest chamber on average: " + near.n + ".";
+  }
+
+  /** Accepts our JSON subset or the official NRC-VAD .txt (v1 or v2.1; -1..1 scale is mapped to 0..1). */
+  function parseLexicon(text) {
+    var t = text.trim();
+    if (t.charAt(0) === "{") {
+      var j = JSON.parse(t);
+      if (j.words) return j.words;
+      if (j.chambers) { REFS = j; return null; }
+      throw new Error("unknown JSON file");
+    }
+    var lex = {}, minv = 1;
+    t.split(/\r?\n/).forEach(function (line) {
+      var c = line.split("\t");
+      if (c.length < 3 || c[0].trim().indexOf(" ") >= 0) return;
+      var v = parseFloat(c[1]), a = parseFloat(c[2]);
+      if (isNaN(v) || isNaN(a)) return;
+      lex[c[0].trim().toLowerCase()] = [v, a]; minv = Math.min(minv, v, a);
+    });
+    var out = {};
+    Object.keys(lex).forEach(function (w) {
+      var v = lex[w][0], a = lex[w][1];
+      if (minv < 0) { v = (v + 1) / 2; a = (a + 1) / 2; }
+      if (v < LOW || v > HIGH || a < LOW || a > HIGH) out[w] = [v, a];
+    });
+    if (Object.keys(out).length < 1000) throw new Error("this does not look like the NRC-VAD file");
+    return out;
+  }
+
+  function ready() {
+    var ok = LEX && REFS;
+    $("tys-go").disabled = !ok;
+    $("tys-loader").style.display = ok ? "none" : "block";
+    $("tys-status").textContent = ok ? "" : (!REFS ? "Chamber references missing (references_chambres.json)." : "Load the lexicon above to start.");
+  }
+
+  function getJSON(url) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  $("tys-file").addEventListener("change", function (ev) {
+    Array.prototype.forEach.call(ev.target.files, function (file) {
+      var rd = new FileReader();
+      rd.onload = function () {
+        try { var l = parseLexicon(rd.result); if (l) LEX = l; $("tys-loadmsg").textContent = "Loaded: " + file.name; }
+        catch (e) { $("tys-loadmsg").textContent = "Could not read " + file.name + ": " + e.message; }
+        ready();
+      };
+      rd.readAsText(file);
+    });
+  });
+  $("tys-go").addEventListener("click", analyze);
+  $("tys-ex1").addEventListener("click", function () { $("tys-text").value = EXAMPLES[0]; if (!$("tys-go").disabled) analyze(); });
+  $("tys-ex2").addEventListener("click", function () { $("tys-text").value = EXAMPLES[1]; if (!$("tys-go").disabled) analyze(); });
+
+  getJSON("references_chambres.json").then(function (j) { REFS = j; }).catch(function () {}).then(function () {
+    return getJSON("nrc_vad_emotional.json").then(function (j) { LEX = j.words; }).catch(function () {});
+  }).then(ready);
+})();
+</script>
+</body>
+</html>
