@@ -148,7 +148,7 @@ footer{font-size:14px;color:var(--soft)}
     <div class="legend"><span id="legLo">Calmer</span><span class="ramp"></span><span id="legHi">Hotter</span></div>
   </div>
   <p class="take" id="tkHemi"></p>
-  <p class="why"><b>How to read.</b> Each sector is one chamber, coloured by its gap to the Assemblée nationale (0) at equal topic, year and speech length, measured with the independent NRC lexicon. Our own predictions are rescaled within each parliament, so they serve to compare changes, not levels. <button type="button" class="ofig" data-fig="levels_nrc.png" style="margin:0 0 0 6px;vertical-align:middle">Our original figure</button></p>
+  <p class="why"><b>How to read.</b> Each sector is one chamber, coloured by its gap to the Assemblée nationale (0) at equal topic, year and speech length, measured with the independent NRC lexicon. Our own predictions are rescaled within each parliament, so they serve to compare changes, not levels. <button type="button" class="ofig" data-fig="download (3).png" style="margin:0 0 0 6px;vertical-align:middle">Our original figure</button></p>
   <p class="why" id="whyHemi"></p>
 </div></header>
 
@@ -163,7 +163,7 @@ footer{font-size:14px;color:var(--soft)}
   <div class="fig" style="min-height:460px"><svg id="traj"></svg><div class="tip" id="trajTip"></div></div>
   <p class="take">→ Move the slider to follow each chamber. The UK Commons and the US Congress climb to the upper right, more intense and more positive. The Sénat returns to its average. Only the Assemblée nationale enters the fever zone after 2020.</p>
   <p class="why"><b>Why it matters.</b> The four chambers do not move together. Over the long run the fever index rises very slowly in the Assemblée (+0.04 SD per decade) and the Commons (+0.02), falls in the Sénat (−0.02) and stays flat in the Congress: trends diverge rather than converge.</p>
-  <button type="button" class="ofig" data-fig="trajectories.png">Our original figure</button> <button type="button" class="ofig" data-fig="fever_over_time.png">Fever index year by year</button>
+  <button type="button" class="ofig" data-fig="download.png">Our original figure</button> <button type="button" class="ofig" data-fig="download (1).png">Fever index year by year</button>
 </div></section>
 
 <section class="band sec" id="shocks"><div class="wrap">
@@ -176,7 +176,7 @@ footer{font-size:14px;color:var(--soft)}
       <div class="rows" id="shockRows"></div>
       <p class="take" id="tkShock"></p>
       <p class="why"><b>Why it matters.</b> In 2008, the only crisis seen by all four chambers, two react and two do not. A common shock does not produce a common fever.</p>
-      <button type="button" class="ofig" data-fig="common_shocks.png">Our original figure</button>
+      <button type="button" class="ofig" data-fig="fig.png">Our original figure</button>
     </div>
     <div class="panel">
       <h3>Do they move together?</h3>
@@ -185,7 +185,7 @@ footer{font-size:14px;color:var(--soft)}
       <p class="sub" style="margin-top:6px">p = 0.03: significant, but weak.</p>
       <p class="take">→ The chambers' ups and downs are only weakly synchronised, and not at all for valence or arousal taken separately.</p>
       <p class="why"><b>Why it matters.</b> There is a faint shared rhythm in the fever index, far from a single global wave.</p>
-      <button type="button" class="ofig" data-fig="synchronisation.png">Our original figure</button>
+      <button type="button" class="ofig" data-fig="figg.png">Our original figure</button>
     </div>
   </div>
 </div></section>
@@ -196,12 +196,12 @@ footer{font-size:14px;color:var(--soft)}
   <div class="tablewrap"><table class="map" id="thermo"></table></div>
   <p class="take">→ Foreign affairs & defence heats all four chambers (+0.30 to +0.37). But immigration (+0.58) and institutions & democracy (+0.71) explode in the US Congress, far above the other chambers.</p>
   <p class="why"><b>Why it matters.</b> The shared part is real: parliaments rank topics in a similar order (average Spearman 0.74). The local part is the topic × parliament interaction of the verdict below: the same subject can inflame one chamber much more than the others.</p>
-  <button type="button" class="ofig" data-fig="thermometer.png">Our original figure</button>
+  <button type="button" class="ofig" data-fig="download (4).png">Our original figure</button>
   <h3 style="margin-top:36px">Do topic trends converge?</h3>
   <p class="sub"><b>How to read.</b> Change in fever per decade for each topic and chamber. * = significant at 5%. Convergent: the topic heats up everywhere; divergent: opposite directions.</p>
   <div class="tablewrap"><table class="map" id="conv"></table></div>
   <p class="take">→ Immigration, health and climate heat up everywhere they move; defence, institutions, economy and pensions follow opposite paths depending on the chamber.</p>
-  <button type="button" class="ofig" data-fig="convergence.png">Our original figure</button>
+  <button type="button" class="ofig" data-fig="download (5).png">Our original figure</button>
 </div></section>
 
 <section class="band sec" id="rhetoric"><div class="wrap">
@@ -210,7 +210,7 @@ footer{font-size:14px;color:var(--soft)}
   <div class="tablewrap"><table class="map lev" id="lev"></table></div>
   <p class="take">→ Negative framing and negation are the two levers most linked to fever in all four chambers; the four profiles correlate at 0.93.</p>
   <p class="why"><b>Why it matters.</b> A heated speech is built with the same words everywhere. Cooperative language calms the Assemblée most (−0.23).</p>
-  <button type="button" class="ofig" data-fig="rhetorical_levers.png">Our original figure</button>
+  <button type="button" class="ofig" data-fig="figgg.png">Our original figure</button>
 </div></section>
 
 <section class="band sec" id="verdict"><div class="wrap">
@@ -221,7 +221,7 @@ footer{font-size:14px;color:var(--soft)}
   <div class="rows" id="verdictRows" style="max-width:980px"></div>
   <p class="take">→ For arousal, the topic is the first block (1.15% against 0.71% for topic × parliament; gap +0.26 pt, CI [+0.08; +0.40]). For valence, topic × parliament and year × parliament win (gap −0.19 pt, CI [−0.46; −0.07]). The two cancel out in the fever index: undecided (+0.12 pt, CI [−0.13; +0.26]).</p>
   <p class="why"><b>Why it matters.</b> What is discussed sets the intensity; the institution sets the negativity. The same verdict comes out with both instruments. All shares are small (the full model explains 2% of fever and 6% of arousal): the conclusion rests on the ratio between blocks.</p>
-  <button type="button" class="ofig" data-fig="verdict_blocks.png">Our original figure</button>
+  <button type="button" class="ofig" data-fig="download (2).png">Our original figure</button>
 </div></section>
 
 <section class="band findings" id="findings"><div class="wrap">
@@ -322,15 +322,15 @@ footer{font-size:14px;color:var(--soft)}
   "nrc": [["Topic","g",[0.83,0.73,0.91],[0.43,0.38,0.49],[0.90,0.83,0.97]],["Year (common to all)","g",[0.04,0.03,0.08],[0.09,0.07,0.15],[0.03,0.02,0.07]],["Length (control)","g",[0.08,0.05,0.12],[0.005,0.0,0.03],[0.20,0.14,0.26]],["Topic × parliament","s",[0.78,0.66,0.93],[0.665,0.59,0.76],[0.31,0.25,0.39]],["Year × parliament","s",[0.06,0.06,0.14],[0.135,0.13,0.21],[0.07,0.07,0.14]]]
  },
  "figures": [
-  ["trajectories.png","How each parliament moved over time, relative to its own average"],
-  ["fever_over_time.png","Is parliamentary fever rising? Year by year, with 95% interval"],
-  ["verdict_blocks.png","What drives fever: shared by all, or specific to each parliament"],
-  ["levels_nrc.png","Level differences between parliaments (NRC lexicon, English translation)"],
-  ["thermometer.png","Which topics raise the fever, and where? (2007–2019)"],
-  ["convergence.png","Do fever trends converge across parliaments, topic by topic?"],
-  ["common_shocks.png","Do common shocks raise the fever everywhere at once?"],
-  ["synchronisation.png","Do parliaments run a fever at the same time?"],
-  ["rhetorical_levers.png","Which rhetorical levers go with fever in each parliament?"]
+  ["download.png","How each parliament moved over time, relative to its own average"],
+  ["download (1).png","Is parliamentary fever rising? Year by year, with 95% interval"],
+  ["download (2).png","What drives fever: shared by all, or specific to each parliament"],
+  ["download (3).png","Level differences between parliaments (NRC lexicon, English translation)"],
+  ["download (4).png","Which topics raise the fever, and where? (2007–2019)"],
+  ["download (5).png","Do fever trends converge across parliaments, topic by topic?"],
+  ["fig.png","Do common shocks raise the fever everywhere at once?"],
+  ["figg.png","Do parliaments run a fever at the same time?"],
+  ["figgg.png","Which rhetorical levers go with fever in each parliament?"]
  ]
 }
 </script>
@@ -463,7 +463,7 @@ function writeStatic(){
 
 /* ---------- lightbox ---------- */
 const caps=Object.fromEntries(R.figures);let lastBtn=null;
-function openFig(fn,btn){lastBtn=btn;$("lbImg").src="figures/"+fn;$("lbImg").alt=caps[fn]||"";$("lbCap").textContent=caps[fn]||"";$("lbOpen").href="figures/"+fn;$("lb").classList.add("on");$("lbX").focus()}
+function openFig(fn,btn){lastBtn=btn;const u="figures/"+encodeURIComponent(fn);$("lbImg").src=u;$("lbImg").alt=caps[fn]||"";$("lbCap").textContent=caps[fn]||"";$("lbOpen").href=u;$("lb").classList.add("on");$("lbX").focus()}
 function closeFig(){$("lb").classList.remove("on");lastBtn&&lastBtn.focus()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fig]");if(b){openFig(b.dataset.fig,b);return}if(e.target.id=="lb"||e.target.id=="lbX")closeFig()});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("lb").classList.contains("on"))closeFig()});
