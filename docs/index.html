@@ -198,6 +198,13 @@ footer{font-size:14px;color:var(--soft)}
   <p class="take">→ Foreign affairs & defence heats all four chambers (+0.30 to +0.37). But immigration (+0.58) and institutions & democracy (+0.71) explode in the US Congress, far above the other chambers.</p>
   <p class="why"><b>Why it matters.</b> The shared part is real: parliaments rank topics in a similar order (average Spearman 0.74). The local part is the topic × parliament interaction of the verdict below: the same subject can inflame one chamber much more than the others.</p>
   <button type="button" class="ofig" data-fig="download (4).png">Our original figure</button>
+  <div id="tyBlock" hidden>
+  <h3 style="margin-top:36px">Each topic, year by year</h3>
+  <p class="sub"><b>How to read.</b> Pick a topic: each line is a parliament's average fever on that topic, relative to the parliament's own average, smoothed over three years. Years with fewer than 30 speeches on the topic are left out.</p>
+  <div class="chips" id="tyChips" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div>
+  <div class="fig" style="min-height:360px"><svg id="ty"></svg><div class="tip" id="tyTip"></div></div>
+  <p class="take" id="tkTY"></p>
+  </div>
   <h3 style="margin-top:36px">Do topic trends converge?</h3>
   <p class="sub"><b>How to read.</b> Change in fever per decade for each topic and chamber. * = significant at 5%. Convergent: the topic heats up everywhere; divergent: opposite directions.</p>
   <div class="tablewrap"><table class="map" id="conv"></table></div>
@@ -273,6 +280,7 @@ footer{font-size:14px;color:var(--soft)}
 
 <!-- ===== RESULTS: all numbers shown on the page, transcribed from the figures in visualisation/
      and checked against the scientific paper. Replace with exact values if you have them. ===== -->
+<script src="data/topic_year.js"></script>
 <script type="application/json" id="results">
 {
  "chambers": ["assemblee","senat","uk_commons","us_congress"],
@@ -453,6 +461,55 @@ function drawVerdict(){
   $("verdictRows").innerHTML=html;
 }
 
+/* ---------- topic by year ---------- */
+const TY=window.TOPIC_YEAR||[];let tyTopic=null;
+function tySeries(topic){
+  const out={};
+  for(const p of chambers){
+    const rows=TY.filter(r=>r[0]==p&&r[1]==topic).sort((a,b)=>a[2]-b[2]);
+    const by=Object.fromEntries(rows.map(r=>[r[2],r]));
+    const pts=[];
+    for(const r of rows){let sw=0,sn=0;for(let y=r[2]-1;y<=r[2]+1;y++){const q=by[y];if(q){sw+=q[3]*q[4];sn+=q[4]}}if(sn>=30)pts.push([r[2],sw/sn,sn])}
+    out[p]=pts;
+  }
+  return out;
+}
+function drawTY(){
+  const svg=$("ty"),tip=$("tyTip"),W=svg.clientWidth,H=svg.clientHeight;if(!W||!tyTopic)return;
+  const S2=tySeries(tyTopic),all=Object.values(S2).flat();
+  if(!all.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Not enough speeches on this topic</text>`;$("tkTY").textContent="";return}
+  const small=W<520,L=44,Rm=small?52:110,T=12,B=28;
+  const ys=all.map(p=>p[0]),y0=Math.min(...ys),y1=Math.max(...ys);
+  let lo=Math.min(0,...all.map(p=>p[1])),hi=Math.max(0,...all.map(p=>p[1]));const pd=(hi-lo)*.1||.1;lo-=pd;hi+=pd;
+  const X=v=>L+(v-y0)/((y1-y0)||1)*(W-L-Rm),Y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
+  const st=[.05,.1,.2,.25,.5].find(s=>(hi-lo)/s<=6)||1;
+  let o="";for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){const vv=+v.toFixed(2);o+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(vv)}" y2="${Y(vv)}" stroke="${vv==0?"var(--soft)":"var(--line)"}"/><text x="${L-6}" y="${Y(vv)+4}" text-anchor="end">${f(vv)}</text>`}
+  const xs=small?10:5;for(let y=Math.ceil(y0/xs)*xs;y<=y1;y+=xs)o+=`<text x="${X(y)}" y="${H-8}" text-anchor="middle">${y}</text>`;
+  const ends=[];
+  for(const p of chambers){const pts=S2[p];if(!pts.length)continue;
+    let seg=[],segs=[];pts.forEach((q,i)=>{if(i&&q[0]-pts[i-1][0]>1){segs.push(seg);seg=[]}seg.push(q)});segs.push(seg);
+    for(const sg of segs)o+=sg.length>1?`<path d="M${sg.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join("L")}" fill="none" stroke="${PC[p]}" stroke-width="2.5" stroke-linejoin="round"/>`:`<circle cx="${X(sg[0][0])}" cy="${Y(sg[0][1])}" r="3" fill="${PC[p]}"/>`;
+    const e=pts[pts.length-1];ends.push({p,x:X(e[0]),y:Y(e[1])})}
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
+  for(const e of ends)o+=`<text x="${e.x+6}" y="${e.y+4}" style="fill:${PC[e.p]};font-weight:700">${esc(ps(e.p))}</text>`;
+  o+=`<line class="cross" y1="${T}" y2="${H-B}" stroke="var(--soft)" opacity="0"/><rect x="${L}" y="${T}" width="${W-L-Rm}" height="${H-T-B}" fill="transparent"/>`;
+  svg.innerHTML=o;
+  svg.onmousemove=e=>{const b=svg.getBoundingClientRect(),mx=e.clientX-b.left,yy=Math.round(y0+(mx-L)/(W-L-Rm)*(y1-y0));
+    const l=chambers.map(p=>[ps(p),(S2[p].find(q=>q[0]==yy)||[])[1]]).filter(q=>isFinite(q[1]));
+    const cr=svg.querySelector(".cross");cr.setAttribute("x1",X(yy));cr.setAttribute("x2",X(yy));cr.setAttribute("opacity",1);
+    tip.textContent=yy+" · "+(l.length?l.map(q=>`${q[0]} ${f(q[1])}`).join(" · "):"no data");tip.style.opacity=1;tip.style.left=Math.max(4,Math.min(mx+12,b.width-tip.offsetWidth-4))+"px";tip.style.top="0px"};
+  svg.onmouseleave=()=>{tip.style.opacity=0;svg.querySelector(".cross")?.setAttribute("opacity",0)};
+  const last=chambers.map(p=>{const q=S2[p];return q.length?[p,q[q.length-1][1],q[q.length-1][0]]:null}).filter(Boolean).sort((a,b)=>b[1]-a[1]);
+  $("tkTY").textContent=last.length?`→ ${tyTopic}: in its latest years on record, ${ps(last[0][0])} runs hottest on this topic (${f(last[0][1])} SD, ${last[0][2]})${last.length>1?`, ${ps(last[last.length-1][0])} coolest (${f(last[last.length-1][1])})`:""}.`:"";
+}
+function initTY(){
+  if(!TY.length)return;$("tyBlock").hidden=false;
+  const topics=R.thermometer.topics.filter(t=>TY.some(r=>r[1]==t));tyTopic=topics[0];
+  $("tyChips").innerHTML=topics.map(t=>`<button type="button" data-ty="${esc(t)}" aria-pressed="${t==tyTopic}" style="min-height:38px;font-size:14px">${esc(t)}</button>`).join("");
+  $("tyChips").addEventListener("click",e=>{const b=e.target.closest("[data-ty]");if(!b)return;tyTopic=b.dataset.ty;$("tyChips").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ty==tyTopic));drawTY()});
+  drawTY();const r2=new ResizeObserver(drawTY);r2.observe($("ty"));
+}
+
 /* ---------- static ---------- */
 function writeStatic(){
   $("brand").textContent=CONFIG.project;$("teamName").textContent=CONFIG.team;
@@ -472,7 +529,7 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("lb").classList.co
 /* ---------- boot ---------- */
 function bindSeg(attr,key,fn){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.addEventListener("click",()=>{S[key]=b.dataset[attr];document.querySelectorAll(`[data-${attr}]`).forEach(x=>x.setAttribute("aria-pressed",x.dataset[attr]==S[key]));fn()}))}
 const st=document.createElement("style");st.textContent="@keyframes fadeIn{to{opacity:1}}";document.head.append(st);
-readColours();writeStatic();drawTables();drawShocks();drawVerdict();drawHemi();drawTraj();
+readColours();writeStatic();drawTables();initTY();drawShocks();drawVerdict();drawHemi();drawTraj();
 bindSeg("h","h",drawHemi);bindSeg("v","v",drawVerdict);
 let tAnim;$("tPer").addEventListener("input",e=>{clearInterval(tAnim);S.p=+e.target.value;drawTraj()});
 function tPlay(){clearInterval(tAnim);if(reduce){S.p=3;drawTraj();return}S.p=0;drawTraj();tAnim=setInterval(()=>{if(S.p>=3){clearInterval(tAnim);return}S.p++;drawTraj()},900)}
