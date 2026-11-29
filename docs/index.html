@@ -42,9 +42,9 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:12px}
 .lede{color:var(--soft);font-size:17px;margin-top:14px}
 .lede b{color:var(--ink);font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
 .kpi{border-top:3px solid var(--ink);padding-top:8px}
-.kpi strong{display:block;font:800 clamp(26px,3vw,36px)/1.05 Archivo,sans-serif;white-space:nowrap}
+.kpi strong{display:block;font:800 clamp(22px,2.2vw,32px)/1.05 Archivo,sans-serif;white-space:nowrap}
 .kpi span{font-size:14px;color:var(--soft);display:block}
 .kpi.hot{border-color:var(--hot)}.kpi.hot strong{color:var(--hot)}
 .hemi{min-height:clamp(260px,32vw,400px);background:radial-gradient(60% 70% at 50% 100%,var(--glow),transparent 70%)}
@@ -98,7 +98,7 @@ table.lev th{white-space:normal;font-size:13px;vertical-align:bottom}
 .card{padding-top:14px;border-top:1px solid rgba(255,255,255,.28)}
 .card strong{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif;margin-bottom:8px;white-space:nowrap}
 .card p{color:#ffd9de;margin:0}
-.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px}
 .stop{position:relative;padding:34px 16px 0 0}
 .stop::before{content:"";position:absolute;top:10px;left:0;right:0;height:3px;background:var(--ink)}
 .stop::after{content:"";position:absolute;top:2px;left:0;width:19px;height:19px;border-radius:50%;background:var(--bg);border:3px solid var(--hot)}
@@ -243,12 +243,12 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="band sec" id="method"><div class="wrap">
   <h2>How we measured it</h2>
-  <p>No emotion labels were provided, so we built a label-free index of valence and arousal for every speech, then tested it against an independent lexicon.</p>
-  <!-- EDIT: adjust these steps to your final V10 pipeline -->
+  <p>No emotion labels were provided, so we built our own index of valence and arousal for every speech, in four steps, then checked it against an independent lexicon.</p>
   <div class="route">
-    <div class="stop"><h3>Weak labels</h3><p>Each speech's NRC lexicon average is a noisy label whose noise is known, so short speeches count less.</p></div>
-    <div class="stop"><h3>Model V10</h3><p>Trained from scratch on CPU to predict valence and arousal, then rescaled within each parliament.</p></div>
-    <div class="stop"><h3>Topics</h3><p>Ten official topics tagged with the French, English and Italian dictionary.</p></div>
+    <div class="stop"><h3>Lexicon as a noisy guide</h3><p>The NRC lexicon score of each speech serves as a label. It is reliable for long speeches and noisy for short ones, so it is weighted by length.</p></div>
+    <div class="stop"><h3>Two models, blended</h3><p>One reads the text (whole speech and 64-word chunks), the other the non-lexical measures. Trained on 200,000 speeches, they agree with the lexicon at 0.85 (valence) and 0.83 (arousal) on reliable speeches.</p></div>
+    <div class="stop"><h3>Debate context</h3><p>Each score is adjusted with the tone of its debate, words typical of heated or calm debates, and applause or interruption cues. Procedural formulas such as "la parole est à" (13.5% of speeches) are treated as one block.</p></div>
+    <div class="stop"><h3>Rescaled per parliament</h3><p>Scores are set to the same mean and spread in each chamber, so we compare changes within chambers, not raw levels.</p></div>
     <div class="stop"><h3>Analysis</h3><p>Regressions at equal topic and length, composition versus tone, shock studies with placebo dates, variance shares.</p></div>
   </div>
   <div class="grid2">
@@ -286,7 +286,7 @@ footer{font-size:14px;color:var(--soft)}
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Original figure"><figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span style="display:flex;gap:10px;align-items:center"><a id="lbOpen" href="#" target="_blank" rel="noopener">Open full size</a><button type="button" class="x" id="lbX">Close</button></span></figcaption></figure></div>
 
-<!-- ===== RESULTS (V10): all numbers shown on the page, transcribed from the figures in visualisation/.
+<!-- ===== RESULTS: all numbers shown on the page, transcribed from the figures in visualisation/.
      Replace with exact values from your analysis if you have them. ===== -->
 <script type="application/json" id="results">
 {
@@ -366,7 +366,7 @@ const CONFIG = {
   project: "Parliament Fever Barometer",
   team: "Group 58",
   score: "",                 // best leaderboard score
-  model: "V10",
+  model: "",
   speeches: "372,812",
   members: [
     { name: "Danaé Deleest", role: "" },
