@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parliament Fever Barometer</title>
-<meta name="description" content="Is the rise of emotion in parliament a global wave carried by shared themes, or does each chamber run its own temperature? Group 58, Hi!ckathon #7.">
+<meta name="description" content="Is the rise of emotion in parliament a global wave or the product of each institution? Group 58, Hi!ckathon #7.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: research results read by a jury and the public, newspaper graphics-desk standard
-   IDEA a fever chart for four parliaments: the temperature of each chamber, year after year
-   PICTURE a hemicycle in four sectors, seats coloured calm-blue to hot-red, replaying 1988 to 2026
-   COLOUR white ground, deep ink, chamber crimson for heat, calm blue for cool, one crimson band for findings; chambers keep the team's figure colours
+/* VOICE work: research results for a jury and the public, newspaper graphics-desk standard
+   IDEA a fever chart for four parliaments: their temperature, its direction and what raises it
+   PICTURE a hemicycle in four sectors, seats coloured calm-blue to hot-red by each chamber's measured level
+   COLOUR near-black ground, crimson heat, calm blue; chambers keep the team's figure colours (blue, orange, green, yellow)
    TYPE Archivo 800 display + Inter text
    LAYOUT laptop: title row with three figures, hemicycle full width; phone: title, hemicycle, figures, controls */
 :root{color-scheme:dark;
---bg:#0d0b10;--ink:#f4eff2;--soft:#a79fa8;--line:#2a2530;--panel:#16131a;--panel2:#1d1922;
---hot:#ff4d61;--cool:#5c9be6;--mid:#3b3540;--band:#7d1020;--bandink:#fff5f6;--comp:#f2b134;--glow:rgba(255,77,97,.16)}
+--bg:#0d0b10;--ink:#f4eff2;--soft:#a79fa8;--line:#2a2530;--panel:#16131a;
+--hot:#ff4d61;--cool:#5c9be6;--mid:#3b3540;--comp:#f2b134;--glow:rgba(255,77,97,.16);
+--fev:#ff4d61;--val:#7aa7ff;--aro:#ffa04d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -34,67 +35,70 @@ img{max-width:100%;display:block}
 svg text{font:13px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:18px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap}
-nav b{font-family:Archivo,sans-serif;font-weight:800;white-space:nowrap}
-nav .navk{margin-right:auto}
+nav b{font-family:Archivo,sans-serif;font-weight:800;white-space:nowrap;margin-right:auto}
 .navl{display:flex;gap:18px;flex-wrap:wrap}
 nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:8px 0}
 nav a:hover,nav a:focus-visible{color:var(--ink)}
 .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:12px}
 .lede{color:var(--soft);font-size:17px;margin-top:14px}
+.lede b{color:var(--ink);font-weight:600}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .kpi{border-top:3px solid var(--ink);padding-top:8px}
 .kpi strong{display:block;font:800 clamp(26px,3vw,36px)/1.05 Archivo,sans-serif;white-space:nowrap}
 .kpi span{font-size:14px;color:var(--soft);display:block}
 .kpi.hot{border-color:var(--hot)}.kpi.hot strong{color:var(--hot)}
-.hemi{min-height:clamp(260px,34vw,420px);background:radial-gradient(60% 70% at 50% 100%,var(--glow),transparent 70%)}
-.take{margin:14px 0 0;font-size:16px;font-weight:500;color:var(--ink);max-width:72ch}
-.take::first-letter{color:var(--hot)}
-.navk{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-.navk button{min-height:38px;font-size:14px;border:0;padding:0 12px}
-.player{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
-.player input[type=range]{flex:1 1 200px;accent-color:var(--hot);height:44px}
-button,select{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+.hemi{min-height:clamp(260px,32vw,400px);background:radial-gradient(60% 70% at 50% 100%,var(--glow),transparent 70%)}
+.player{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px;justify-content:space-between}
+button{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
 button:hover{border-color:var(--ink)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.seg button{min-height:38px;font-size:14px;border:0;padding:0 12px}
 .legend{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);flex-wrap:wrap}
 .ramp{width:160px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--cool),var(--mid),var(--hot))}
 .sec{border-top:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
 .head p{color:var(--soft);margin:0}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px}
-.grid2.w{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.grid2.w{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
-.panel h3 small,.sub{font:400 14px Inter,sans-serif;color:var(--soft)}
-.note{font-size:13px;color:var(--soft);margin-top:8px}
+.sub{font-size:14px;color:var(--soft);margin:0 0 6px}
+.sub b,.why b{color:var(--ink);font-weight:600}
+.take{margin:14px 0 0;font-size:16px;font-weight:500;color:var(--ink);max-width:72ch}
+.take::first-letter{color:var(--hot)}
+.why{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--soft);max-width:72ch}
 .rows{display:grid;gap:6px;margin-top:10px}
-.row{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px;min-height:32px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px;min-height:30px}
+.row.grp{min-height:24px;font-weight:600;color:var(--ink);margin-top:6px}
+.row small{color:var(--soft);display:block;font-size:12px}
 .track{height:22px;position:relative}
 .track .z{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--soft)}
-.track .ci{position:absolute;top:10px;height:2px;background:color-mix(in srgb,var(--cool) 55%,transparent)}
+.track .ci{position:absolute;top:10px;height:2px;background:color-mix(in srgb,var(--soft) 70%,transparent)}
 .track .ci::before,.track .ci::after{content:"";position:absolute;top:-5px;height:12px;width:2px;background:inherit}
 .track .ci::before{left:0}.track .ci::after{right:0}
 .track .dot{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--hot)}
+.track .dot.o{background:var(--bg)!important;border:2px solid currentColor}
 .track .bar{position:absolute;top:3px;height:16px;border-radius:2px}
-.track .bar.lt{top:12px;height:8px;opacity:.55}
 .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:6px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .tablewrap{overflow-x:auto}
-table.map{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px}
+table.map{border-collapse:separate;border-spacing:3px;width:100%;max-width:980px;table-layout:fixed;font-size:14px}
 table.map th{font-weight:600;text-align:center;padding:4px;white-space:nowrap}
-table.map th:first-child{text-align:left}
-table.map td{text-align:center;padding:10px 4px;border-radius:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.map{max-width:980px}
-table.map td.lab{width:13em;text-align:left;background:none;padding-left:0;white-space:normal}
-.findings{background:radial-gradient(120% 140% at 0% 0%,#a3162b 0%,#6a0d1b 55%,#3c0811 100%);color:var(--bandink)}
-.findings h2,.findings h3{color:var(--bandink)}
+table.map th:first-child{text-align:left;width:13em}
+table.map td{text-align:center;padding:10px 4px;border-radius:4px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+table.map td.lab{text-align:left;background:none;padding-left:0;white-space:normal;color:var(--ink)}
+table.lev{min-width:780px;max-width:none}
+table.lev th{white-space:normal;font-size:13px;vertical-align:bottom}
+.big{font:800 clamp(56px,8vw,96px)/1 Archivo,sans-serif;color:var(--hot);letter-spacing:-.03em}
+.findings{background:radial-gradient(120% 140% at 0% 0%,#a3162b 0%,#6a0d1b 55%,#3c0811 100%);color:#fff5f6}
+.findings h2,.findings h3{color:#fff5f6}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:24px;margin-top:22px}
+.card{padding-top:14px;border-top:1px solid rgba(255,255,255,.28)}
 .card strong{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif;margin-bottom:8px;white-space:nowrap}
 .card p{color:#ffd9de;margin:0}
-.card{padding-top:14px;border-top:1px solid rgba(255,255,255,.28)}
-.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
 .stop{position:relative;padding:34px 16px 0 0}
 .stop::before{content:"";position:absolute;top:10px;left:0;right:0;height:3px;background:var(--ink)}
 .stop::after{content:"";position:absolute;top:2px;left:0;width:19px;height:19px;border-radius:50%;background:var(--bg);border:3px solid var(--hot)}
@@ -105,15 +109,16 @@ table.map td.lab{width:13em;text-align:left;background:none;padding-left:0;white
 .specs span{font-size:14px;color:var(--soft);display:block}
 .specs strong{font:700 22px Archivo,sans-serif}
 .lims{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:24px}
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.people li{border-top:2px solid var(--ink);padding-top:6px}
+.people span{display:block;font-size:14px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+footer{font-size:14px;color:var(--soft)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2}
 .ofig{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:40px;font-size:14px;padding:0 12px;background:transparent}
 .ofig::before{content:"";width:16px;height:12px;border:2px solid currentColor;border-radius:2px;flex:none}
-.inl{margin:28px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
-.inl button{display:block;width:100%;padding:0;border:0;border-radius:0;background:var(--panel);cursor:zoom-in;min-height:0}
-.inl img{width:100%;filter:invert(.92) hue-rotate(180deg) saturate(1.3)}
-.inl figcaption{padding:12px 16px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
-.inl figcaption b{color:var(--ink)}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:center;margin-top:28px}
-.duo .inl{margin:0}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(10,8,12,.86);display:none;align-items:center;justify-content:center;padding:16px}
 .lb.on{display:flex}
 .lb figure{margin:0;max-width:1400px;width:100%;background:#fff;border-radius:12px;overflow:hidden;max-height:100%;display:flex;flex-direction:column}
@@ -121,98 +126,141 @@ table.map td.lab{width:13em;text-align:left;background:none;padding-left:0;white
 .lb figcaption{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;color:#17131a;font-size:14px;border-top:1px solid #e6e0e2}
 .lb figcaption a{color:#17131a}
 .lb .x{background:#17131a;color:#fff;border-color:#17131a}
-.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:14px;list-style:none;padding:0;margin:0}
-.people li{border-top:2px solid var(--ink);padding-top:6px}
-.people span{display:block;font-size:14px;color:var(--soft)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
-.links a.off{background:var(--panel);color:var(--soft);pointer-events:none}
-footer{font-size:14px;color:var(--soft)}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2}
-@media(max-width:900px){.top,.grid2,.grid2.w,.team,.duo{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 18px 34px}.stop::before{top:0;bottom:0;left:8px;width:3px;height:auto;right:auto}.stop::after{top:0}.stop:last-child::before{display:none}}
-@media(max-width:600px){.navl{display:none}nav b{font-size:15px}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpis .kpi:last-child{grid-column:1/-1}.hemi{min-height:220px}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em;font-size:14px}table.map{font-size:12px}table.map td{padding:8px 2px}}
+@media(max-width:900px){.top,.grid2,.grid2.w,.team{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 18px 34px}.stop::before{top:0;bottom:0;left:8px;width:3px;height:auto;right:auto}.stop::after{top:0}.stop:last-child::before{display:none}}
+@media(max-width:600px){.navl{display:none}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpis .kpi:last-child{grid-column:1/-1}.hemi{min-height:220px}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em;font-size:14px}table.map{font-size:12px}table.map td{padding:8px 2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b id="brand">Parliament Fever Barometer</b><span class="navk" role="group" aria-label="Emotion dimension"><button type="button" id="kA" aria-pressed="true">Arousal</button><button type="button" id="kV" aria-pressed="false">Valence</button></span><span class="navl"><a href="#trends">Trends</a><a href="#topics">Topics</a><a href="#chambers">Chambers</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#team">Team</a></span></div></nav>
+<nav><div class="wrap"><b id="brand">Parliament Fever Barometer</b><span class="navl"><a href="#direction">Direction</a><a href="#shocks">Shocks</a><a href="#topics">Topics</a><a href="#rhetoric">Rhetoric</a><a href="#verdict">Verdict</a><a href="#method">Method</a><a href="#team">Team</a></span></div></nav>
 
 <header class="band"><div class="wrap">
   <div class="top">
     <div>
-      <h1>Every parliament is heating up, each at its own pace</h1>
-      <p class="lede">Is the rise of emotion in parliament a global wave carried by shared themes, or does each chamber run its own temperature? We scored 372,812 speeches from four chambers and tracked 10 themes from 1988 to 2026. <b style="color:var(--ink)">Arousal</b> measures how intense a speech is, <b style="color:var(--ink)">valence</b> how positive. Switch between them at the top of the page.</p>
+      <h1>Parliaments grow more intense, but each runs its own fever</h1>
+      <p class="lede">Is the rise of emotion in parliament a global wave, or the product of each institution? We scored 372,812 speeches from four chambers. <b>Arousal</b> measures how intense a speech is, <b>valence</b> how positive, and the <b>fever index</b> combines high intensity with a negative tone.</p>
     </div>
     <div class="kpis" id="kpis"></div>
   </div>
-  <div class="fig hemi" id="hemiFig" aria-label="Hemicycle of four parliaments, seats coloured by emotion for the selected year"><svg id="hemi"></svg></div>
+  <div class="fig hemi" aria-label="Hemicycle of four parliaments, seats coloured by each chamber's level"><svg id="hemi"></svg></div>
   <div class="player">
-    <button id="play" type="button">Replay</button>
-    <input id="year" type="range" aria-label="Year">
-    <div class="legend"><span id="legLo">Calmer</span><span class="ramp"></span><span id="legHi">More aroused</span></div>
+    <span class="seg" role="group" aria-label="Measure shown on the hemicycle"><button type="button" data-h="f" aria-pressed="true">Fever</button><button type="button" data-h="a" aria-pressed="false">Arousal</button><button type="button" data-h="v" aria-pressed="false">Valence</button></span>
+    <div class="legend"><span id="legLo">Calmer</span><span class="ramp"></span><span id="legHi">Hotter</span></div>
   </div>
+  <p class="take" id="tkHemi"></p>
+  <p class="why"><b>How to read.</b> Each sector is one chamber, coloured by its level measured with the independent NRC lexicon at equal topic, year and speech length, compared with the Assemblée nationale (0). Our own predictions are rescaled within each parliament, so they are used for changes over time, not for these levels. <button type="button" class="ofig" data-fig="04_levels_nrc.png" style="margin:0 0 0 6px;vertical-align:middle">Our original figure</button></p>
 </div></header>
 
-<section class="band sec" id="trends"><div class="wrap">
-  <div class="head"><div><h2 id="trendTitle">The French chambers heat up fastest</h2>
-  <p>Average emotion per year in each chamber, smoothed over three years, in standard deviations of the speech-level score. The dotted line marks ChatGPT's release in November 2022.</p></div></div>
-  <div class="fig" id="plFig" style="min-height:400px"><svg id="pl"></svg><div class="tip" id="plTip"></div></div>
-  <p class="take" id="tkTrend"></p>
-  <button type="button" class="ofig" data-fig="07_4_courbes_par_parlement.png">Our original figure</button>
-  <div class="grid2">
-    <div><h3>Change per decade, at equal theme</h3><p class="sub" id="ptSub"></p><div class="rows" id="ptrend"></div><p class="take" id="tkPT"></p><button type="button" class="ofig" data-fig="07_4_tendance_par_parlement.png">Our original figure</button></div>
-    <div class="panel"><h3>Not a change of subject</h3><p class="sub">Change between 2007–2012 and 2020–2026, split into a composition part (chambers talk about other themes) and an internal part (the tone changes within each theme). UK is absent: its records stop in 2019.</p>
-      <div class="key"><span><i style="background:var(--comp)"></i>Composition</span><span><i style="background:var(--hot)"></i>Internal</span><span><i style="background:var(--ink);border-radius:50%"></i>Total</span></div>
-      <div class="rows" id="decomp"></div><p class="take" id="tkDec"></p><button type="button" class="ofig" data-fig="06_3_decomposition_composition_interne.png">Our original figure</button></div>
+<section class="band sec" id="direction"><div class="wrap">
+  <div class="head"><div><h2>More intense and more positive, not more feverish</h2>
+  <p><b style="color:var(--ink)">How to read.</b> Each arrow follows one chamber across four periods, from ≤2007 to 2020+, with larger dots for later periods. Right means a more positive tone, up means more intense. The red corner is the fever zone: more intense and more negative. Each chamber is centred on its own average.</p></div></div>
+  <div class="fig" style="min-height:460px"><svg id="traj"></svg><div class="tip" id="trajTip"></div></div>
+  <p class="take">→ Three chambers climb to the upper right: they became more intense and more positive at the same time. Only the Assemblée nationale turns into the fever zone after 2020.</p>
+  <p class="why"><b>Why it matters.</b> "Rising emotion" is not the same as rising fever. Most of the change is a livelier, more upbeat style; the French lower house is the exception, which fits a chamber without an absolute majority since 2022. That last point is our hypothesis, not a measured cause.</p>
+  <button type="button" class="ofig" data-fig="01_fever_map.png">Our original figure</button> <button type="button" class="ofig" data-fig="02_fever_over_time.png">Fever index year by year</button>
+  <div class="panel" style="margin-top:28px">
+    <div class="head" style="margin-bottom:6px"><div><h3>It is the tone, not the topics</h3>
+    <p class="sub"><b>How to read.</b> Total change from the first to the last years of each chamber (white dot), split into composition (orange: chambers discuss other topics) and within-topic change (red: the tone changes on the same topics).</p></div>
+    <span class="seg" role="group" aria-label="Dimension"><button type="button" data-d="a" aria-pressed="true">Arousal</button><button type="button" data-d="v" aria-pressed="false">Valence</button></span></div>
+    <div class="key"><span><i style="background:var(--comp)"></i>Composition</span><span><i style="background:var(--hot)"></i>Within topic</span><span><i style="background:var(--ink);border-radius:50%"></i>Total</span></div>
+    <div class="rows" id="decomp"></div>
+    <p class="take" id="tkDec"></p>
+    <p class="why"><b>Why it matters.</b> This rules out the easy story that parliaments simply debate hotter subjects. The change happens inside every topic: it is a change of style.</p>
+    <button type="button" class="ofig" data-fig="06e_composition_vs_tone.png">Our original figure</button>
+  </div>
+</div></section>
+
+<section class="band sec" id="shocks"><div class="wrap">
+  <div class="head"><div><h2>No common rhythm: shocks stay national</h2>
+  <p>If one global wave drove emotion, parliaments would heat up and cool down together, and world events would move them all at once.</p></div></div>
+  <div class="grid2 w" style="margin-top:0">
+    <div>
+      <h3>Big crises, one chamber at a time</h3>
+      <p class="sub"><b>How to read.</b> Change in the fever index after each event, compared with a placebo date. Filled dot = significant at 5%, hollow = not.</p>
+      <div class="rows" id="shockRows"></div>
+      <p class="take" id="tkShock"></p>
+      <button type="button" class="ofig" data-fig="07_common_shocks.png">Our original figure</button> <button type="button" class="ofig" data-fig="07c_national_shocks.png">National shocks</button>
+    </div>
+    <div class="panel">
+      <h3>Do they move together?</h3>
+      <p class="sub">Average correlation between the four chambers' quarterly fever, once each long-term trend is removed.</p>
+      <div class="big" id="rbar">−0.02</div>
+      <p class="sub" style="margin-top:6px">p = 0.52: indistinguishable from zero.</p>
+      <p class="take">→ When one parliament runs hot, the others do not follow.</p>
+      <p class="why"><b>Why it matters.</b> No shared global shock lifts all chambers at once. The one clear national effect is the Yellow vests in the Assemblée: +0.44 SD compared with the other chambers, while Brexit left the Commons unmoved.</p>
+      <button type="button" class="ofig" data-fig="07b_synchronisation.png">Our original figure</button>
+    </div>
   </div>
 </div></section>
 
 <section class="band sec" id="topics"><div class="wrap">
-  <div class="head"><div><h2 id="topicTitle">All ten themes are heating up, climate fastest</h2>
-  <p>Theme effects estimated at equal chamber and equal speech length. Only 12 to 15% of speeches touch one of the ten themes.</p></div></div>
-  <div class="grid2">
-    <div><h3>Change per decade, at equal chamber</h3><p class="sub">Slope with 95% interval, in standard deviations per 10 years.</p><div class="rows" id="ttrend"></div><p class="take" id="tkTT"></p><button type="button" class="ofig" data-fig="06_2_tendance_par_theme.png">Our original figure</button></div>
-    <div><h3>How charged each theme is</h3><p class="sub">Gap to the average theme, in standard deviations.</p><div class="rows" id="tlevel"></div><p class="take" id="tkTL"></p><button type="button" class="ofig" data-fig="06_1_emotion_par_theme_centre.png">Our original figure</button></div>
+  <div class="head"><div><h2>Defence heats debates, institutions calm them</h2>
+  <p>Topic effects at equal chamber and speech length. Only 14 to 20% of speeches carry one of the ten topics.</p></div>
+  <span class="seg" role="group" aria-label="Dimension"><button type="button" data-t="a" aria-pressed="true">Arousal</button><button type="button" data-t="v" aria-pressed="false">Valence</button></span></div>
+  <div class="grid2" style="margin-top:0">
+    <div><h3>How charged each topic is</h3><p class="sub"><b>How to read.</b> Gap to speeches with no topic, in standard deviations, with 95% interval.</p><div class="rows" id="tlevel"></div><p class="take" id="tkTL"></p>
+      <button type="button" class="ofig" data-fig="06c_emotion_by_topic.png">Our original figure</button></div>
+    <div><h3>How each topic changes per decade</h3><p class="sub"><b>How to read.</b> Change in 10 years at equal chamber. Right of the line = rising.</p><div class="rows" id="ttrend"></div><p class="take" id="tkTT"></p>
+      <button type="button" class="ofig" data-fig="06d_trend_by_topic.png">Our original figure</button></div>
   </div>
-  <figure class="inl"><button type="button" data-fig="06_2_courbes_par_theme.png" aria-label="Enlarge: emotion per year and theme"><img src="figures/06_2_courbes_par_theme.png" alt="Emotion per year for each of the ten themes, arousal and valence, 3-year smoothing"></button>
-  <figcaption><b>Theme by theme, year by year.</b> Arousal (left) and valence (right) per theme, smoothed over three years. International &amp; defence stays far above the rest; public finances and immigration carry the most negative tone.</figcaption></figure>
-</div></section>
-
-<section class="band sec" id="chambers"><div class="wrap">
-  <div class="head"><div><h2 id="chTitle">The chamber matters more than the topic</h2>
-  <p>Average emotion of each theme in each chamber, in standard deviations. Red means above the overall average, blue below.</p></div></div>
+  <h3 style="margin-top:36px">Topic by chamber</h3>
+  <p class="sub"><b>How to read.</b> Average of each topic relative to the chamber's own average. Red = above, blue = below; n&lt;30 = too few speeches.</p>
   <div class="tablewrap"><table class="map" id="map"></table></div>
   <p class="take" id="tkMap"></p>
-  <button type="button" class="ofig" data-fig="07_2_carte_theme_parlement.png">Our original figure</button>
-  <div class="grid2 w">
-    <div class="panel"><h3>What explains the emotion of a speech?</h3><p class="sub" id="r2Sub"></p>
-      <div class="key"><span><i style="background:var(--hot);opacity:.55"></i>Alone</span><span><i style="background:var(--hot)"></i>Unique contribution</span></div>
-      <div class="rows" id="r2"></div><p class="take" id="tkR2"></p><button type="button" class="ofig" data-fig="08_synthese_part_expliquee.png">Our original figure</button></div>
-    <div><h3>Gap to the UK Commons</h3><p class="sub">At equal theme and length, with 95% interval.</p><div class="rows" id="peff"></div><p class="take" id="tkPE"></p><button type="button" class="ofig" data-fig="07_1_effet_parlement.png">Our original figure</button></div>
-  </div>
+  <p class="why"><b>Why it matters.</b> The ranking of topics is broadly shared: defence and the economy heat debates everywhere, institutional questions calm them. But how hot a topic runs depends on the chamber, immigration above all in the US Congress.</p>
+  <button type="button" class="ofig" data-fig="06f_topic_parliament_map.png">Our original figure</button>
+</div></section>
+
+<section class="band sec" id="rhetoric"><div class="wrap">
+  <div class="head"><div><h2>The same words raise the fever everywhere</h2>
+  <p><b style="color:var(--ink)">How to read.</b> Standardised effect of each rhetorical lever on the fever index, at equal topic and length. Red = goes with more fever, blue = with less.</p></div></div>
+  <div class="tablewrap"><table class="map lev" id="lev"></table></div>
+  <p class="take">→ Negative framing, confrontation, "we" and negation go with fever in all four chambers, with almost the same strength. Cooperation and positive framing cool debates.</p>
+  <p class="why"><b>Why it matters.</b> The mechanics of a heated speech are shared by all four chambers: fever is built with the same words everywhere. The Assemblée stands out with the strongest calming effect of cooperative language (−0.22).</p>
+  <button type="button" class="ofig" data-fig="08_rhetorical_levers.png">Our original figure</button>
+</div></section>
+
+<section class="band sec" id="verdict"><div class="wrap">
+  <div class="head"><div><h2>Verdict: valence is institutional, fever is undecided</h2>
+  <p><b style="color:var(--ink)">How to read.</b> Unique share of the variance explained by each factor, 2007–2019, with 95% interval (bootstrap by month). Above the dashed line: factors shared by all parliaments. Below: factors specific to each parliament.</p></div>
+  <span class="seg" role="group" aria-label="Source"><button type="button" data-v="model" aria-pressed="true">Our model</button><button type="button" data-v="nrc" aria-pressed="false">NRC lexicon</button></span></div>
+  <div class="key"><span><i style="background:var(--fev)"></i>Fever</span><span><i style="background:var(--val)"></i>Valence</span><span><i style="background:var(--aro)"></i>Arousal</span></div>
+  <div class="rows" id="verdictRows" style="max-width:980px"></div>
+  <p class="take" id="tkVer"></p>
+  <p class="why"><b>Why it matters.</b> The level of tone is set by each institution: who speaks, under which rules, for which audience. For fever and intensity, shared and specific factors weigh about the same, so we cannot decide. And every factor stays small: a speech's emotion is mostly its speaker's own choice.</p>
+  <button type="button" class="ofig" data-fig="03_verdict_blocks.png">Our original figure</button>
 </div></section>
 
 <section class="band findings" id="findings"><div class="wrap">
   <h2>What we found</h2>
-  <div class="cards" id="cards"></div>
+  <div class="cards">
+    <div class="card"><strong>+0.24 SD</strong><h3>More intense everywhere</h3><p>Average rise in arousal within a chamber from its first to its last years, 95% of it inside topics rather than from new topics.</p></div>
+    <div class="card"><strong>r = −0.02</strong><h3>No shared rhythm</h3><p>The four chambers do not heat up together, and world crises move them one at a time.</p></div>
+    <div class="card"><strong>4.8%</strong><h3>Tone is institutional</h3><p>The chamber alone explains 4.8% of valence, ten times more than the topic (0.5%), measured with the NRC lexicon.</p></div>
+    <div class="card"><strong>+0.44 SD</strong><h3>National shocks bite</h3><p>The Yellow vests raised fever in the Assemblée relative to other chambers, the only clear national shock effect we found.</p></div>
+  </div>
 </div></section>
 
 <section class="band sec" id="method"><div class="wrap">
   <h2>How we measured it</h2>
-  <p>No emotion labels were provided, so we built a label-free index: a neural network learns from a noisy lexicon signal, then both are combined according to how reliable each one is for a given speech.</p>
-  <!-- EDIT: adjust these five steps if your final model differs -->
+  <p>No emotion labels were provided, so we built a label-free index of valence and arousal for every speech, then tested it against an independent lexicon.</p>
+  <!-- EDIT: adjust these steps to your final V10 pipeline -->
   <div class="route">
-    <div class="stop"><h3>Weak labels</h3><p>Each speech's NRC lexicon average is a noisy label. Its noise, std²/n words, is known, so short speeches count less in the loss.</p></div>
-    <div class="stop"><h3>Model</h3><p>Hybrid MLP trained from scratch on CPU: text chunks of 64 words plus non-lexical companion measures, valence and arousal learned jointly.</p></div>
-    <div class="stop"><h3>Empirical Bayes</h3><p>Model and lexicon are blended with weight a / (a + b·s²): the lexicon leads on long speeches, the model on short ones.</p></div>
-    <div class="stop"><h3>Themes</h3><p>The 10 official themes are tagged with the French, English and Italian dictionary, case-sensitive for acronyms.</p></div>
-    <div class="stop"><h3>Analysis</h3><p>Regressions at equal chamber, theme and length; composition versus internal decomposition; variance shares (R²).</p></div>
+    <div class="stop"><h3>Weak labels</h3><p>Each speech's NRC lexicon average is a noisy label whose noise is known, so short speeches count less.</p></div>
+    <div class="stop"><h3>Model V10</h3><p>Trained from scratch on CPU to predict valence and arousal, then rescaled within each parliament.</p></div>
+    <div class="stop"><h3>Topics</h3><p>Ten official topics tagged with the French, English and Italian dictionary.</p></div>
+    <div class="stop"><h3>Analysis</h3><p>Regressions at equal topic and length, composition versus tone, shock studies with placebo dates, variance shares.</p></div>
   </div>
-  <div class="duo">
-    <div><h3>Most speeches carry no theme</h3><p class="sub">Between 85 and 88% of speeches in every chamber match none of the ten themes, which is why each theme rests on a few thousand speeches per chamber and why we also track speeches without a theme.</p></div>
-    <figure class="inl"><button type="button" data-fig="05_part_themes_par_parlement.png" aria-label="Enlarge: share of speeches by theme"><img src="figures/05_part_themes_par_parlement.png" alt="Share of speeches by main theme in each chamber"></button>
-    <figcaption><b>Share of speeches by main theme</b>, in % of each chamber.</figcaption></figure>
+  <div class="grid2">
+    <div><h3>Our predictions agree with an independent lexicon</h3><p class="sub"><b>How to read.</b> Spearman correlation between our predictions and the NRC lexicon score, per chamber.</p>
+      <div class="key"><span><i style="background:var(--val)"></i>Valence</span><span><i style="background:var(--aro)"></i>Arousal</span></div>
+      <div class="rows" id="valid"></div>
+      <p class="take">→ Around 0.8 in every chamber: the model measures the same thing in French and English.</p>
+      <button type="button" class="ofig" data-fig="00_validity.png">Our original figure</button></div>
+    <div><h3>Transcripts are not written the same way</h3><p class="sub"><b>How to read.</b> Share of speeches containing an exclamation mark in the official record.</p>
+      <div class="rows" id="excl"></div>
+      <p class="take">→ French records keep "!", UK and US records almost never do, and a "!" adds about +0.25 SD of fever in French speeches.</p>
+      <button type="button" class="ofig" data-fig="09_transcription_bias.png">Our original figure</button></div>
   </div>
   <div class="specs" id="specs"></div>
 </div></section>
@@ -220,10 +268,10 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band sec" id="limits"><div class="wrap">
   <h2>What this does not show</h2>
   <div class="lims">
-    <div><h3>Speeches stay individual</h3><p>Chamber, theme, time and length together explain only <span id="r2a">3.6</span>% of arousal and <span id="r2v">7.4</span>% of valence. Trends are real on average, not rules for any single speech.</p></div>
-    <div><h3>No ground truth</h3><p>No emotion labels were given: our index is learned from a lexicon signal. Many French speeches are very short, where any score is uncertain.</p></div>
-    <div><h3>Transcripts differ</h3><p>Exclamation marks are almost absent from UK and US records by convention, and chambers cover different periods (UK until 2019, Assemblée from 2007).</p></div>
-    <div><h3>Association, not cause</h3><p>The Assemblée's surge starts before ChatGPT's release, so the timing alone does not point to generative AI.</p></div>
+    <div><h3>Speeches stay individual</h3><p>All factors together explain only a few percent of the variation: trends describe averages, not single speakers.</p></div>
+    <div><h3>No ground truth</h3><p>Our index is learned from a lexicon signal. It agrees with NRC at about 0.8, which is strong but not perfect.</p></div>
+    <div><h3>Transcripts differ</h3><p>Punctuation conventions and different periods (UK until 2019, Assemblée from 2007) limit comparisons of levels between chambers.</p></div>
+    <div><h3>Association, not cause</h3><p>Shock studies compare before and after an event; they cannot rule out other news at the same time.</p></div>
   </div>
 </div></section>
 
@@ -238,67 +286,75 @@ footer{font-size:14px;color:var(--soft)}
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Original figure"><figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span style="display:flex;gap:10px;align-items:center"><a id="lbOpen" href="#" target="_blank" rel="noopener">Open full size</a><button type="button" class="x" id="lbX">Close</button></span></figcaption></figure></div>
 
-<!-- ===== RESULTS: all numbers shown on the page. Values in standard deviations unless noted.
-     Transcribed from the figures in visualisation/ : replace with exact values from your analysis if you have them. ===== -->
+<!-- ===== RESULTS (V10): all numbers shown on the page, transcribed from the figures in visualisation/.
+     Replace with exact values from your analysis if you have them. ===== -->
 <script type="application/json" id="results">
 {
  "chambers": ["assemblee","senat","uk_commons","us_congress"],
- "curves": {
-  "a": {
-   "uk_commons": [1988,[-0.105,-0.12,-0.135,-0.127,-0.115,-0.105,-0.088,-0.063,-0.04,-0.027,-0.015,-0.022,-0.012,0.008,0.038,0.053,0.045,0.04,0.033,0.04,0.06,0.068,0.095,0.115,0.143,0.147,0.16,0.175,0.175,0.177,0.172,0.182]],
-   "us_congress": [1994,[0.062,0.073,0.081,0.092,0.103,0.113,0.114,0.106,0.111,0.127,0.137,0.15,0.151,0.147,0.116,0.097,0.1,0.104,0.12,0.107,0.107,0.12,0.166,0.208,0.149,0.112,0.109,0.171,0.145,0.109,0.073]],
-   "assemblee": [2007,[-0.087,-0.09,-0.107,-0.104,-0.087,-0.078,-0.064,-0.08,-0.07,-0.056,-0.042,-0.04,-0.041,-0.015,0.046,0.105,0.117,0.11]],
-   "senat": [1996,[-0.223,-0.235,-0.231,-0.268,-0.264,-0.251,-0.228,-0.234,-0.255,-0.26,-0.239,-0.234,-0.225,-0.221,-0.2,-0.18,-0.187,-0.203,-0.228,-0.224,-0.197,-0.183,-0.173,-0.162,-0.155,-0.133,-0.144,-0.125,-0.125,-0.124,-0.131]]
-  },
-  "v": {
-   "uk_commons": [1988,[0.09,0.088,0.086,0.098,0.105,0.116,0.118,0.115,0.113,0.112,0.12,0.108,0.09,0.084,0.078,0.086,0.08,0.082,0.095,0.103,0.103,0.105,0.12,0.148,0.152,0.155,0.158,0.173,0.2,0.213,0.212,0.2]],
-   "us_congress": [1994,[0.215,0.233,0.275,0.307,0.31,0.31,0.312,0.315,0.287,0.279,0.284,0.29,0.284,0.288,0.294,0.305,0.258,0.227,0.198,0.239,0.276,0.31,0.335,0.35,0.356,0.356,0.332,0.313,0.27,0.279,0.275]],
-   "assemblee": [2007,[-0.272,-0.269,-0.266,-0.262,-0.25,-0.228,-0.202,-0.19,-0.19,-0.193,-0.183,-0.17,-0.17,-0.163,-0.18,-0.188,-0.202,-0.2]],
-   "senat": [1996,[-0.575,-0.58,-0.582,-0.592,-0.595,-0.53,-0.452,-0.357,-0.335,-0.326,-0.333,-0.335,-0.332,-0.33,-0.327,-0.317,-0.31,-0.31,-0.333,-0.35,-0.365,-0.375,-0.375,-0.385,-0.385,-0.397,-0.39,-0.388,-0.373,-0.372,-0.36]]
-  }
+ "levelsNRC": {
+  "f": [["assemblee",0,0,0],["senat",-0.155,-0.21,-0.10],["uk_commons",-0.085,-0.132,-0.038],["us_congress",-0.172,-0.225,-0.118]],
+  "a": [["assemblee",0,0,0],["senat",-0.313,-0.37,-0.255],["uk_commons",0.21,0.167,0.253],["us_congress",0.276,0.222,0.33]],
+  "v": [["assemblee",0,0,0],["senat",-0.098,-0.15,-0.05],["uk_commons",0.327,0.28,0.37],["us_congress",0.508,0.455,0.56]]
  },
- "chamberTrend": {
-  "a": [["assemblee",0.129,0.118,0.14],["senat",0.108,0.104,0.112],["uk_commons",0.039,0.033,0.045],["us_congress",0.006,0.0,0.011]],
-  "v": [["assemblee",0.052,0.042,0.063],["senat",0.045,0.039,0.051],["uk_commons",0.0355,0.031,0.0395],["us_congress",0.012,0.007,0.0175]]
+ "trajectory": {
+  "periods": ["≤2007","2008–14","2015–19","2020+"],
+  "assemblee": [[-0.0088,-0.0098],[0.0005,-0.0027],[0.005,-0.002],[-0.0048,0.0053]],
+  "senat": [[-0.004,-0.0056],[0.0029,0.0034],[-0.0002,0.0008],[0.0027,0.0039]],
+  "uk_commons": [[-0.009,-0.0072],[0.0092,0.0049],[0.0121,0.0132],null],
+  "us_congress": [[-0.0066,-0.007],[0.0069,0.0104],[0.0149,0.0112],[0.006,0.0069]]
  },
  "decomposition": {
-  "a": [["All chambers",0.0,0.021,0.021],["us_congress",0.01,0.008,0.018],["assemblee",0.004,0.162,0.166],["senat",0.002,0.07,0.073]],
-  "v": [["All chambers",0.001,-0.141,-0.141],["us_congress",0.003,0.03,0.033],["assemblee",0.002,0.069,0.071],["senat",0.007,-0.064,-0.057]]
+  "a": [["Mean of chambers","",0.011,0.229,0.241],["assemblee","2008–12 → 2020–24",-0.002,0.133,0.129],["senat","2000–08 → 2018–25",0.023,0.081,0.105],["uk_commons","1989–93 → 2015–19",-0.014,0.447,0.433],["us_congress","1994–98 → 2017–23",0.043,0.253,0.297]],
+  "v": [["Mean of chambers","",0.007,0.166,0.175],["assemblee","2008–12 → 2020–24",-0.012,-0.032,-0.044],["senat","2000–08 → 2018–25",0.031,0.117,0.148],["uk_commons","1989–93 → 2015–19",0.0,0.287,0.287],["us_congress","1994–98 → 2017–23",0.012,0.292,0.305]]
  },
- "themeTrend": {
-  "a": [["Climate & energy",0.112,0.077,0.147],["Public finances",0.098,0.086,0.11],["Economy & jobs",0.09,0.078,0.102],["Immigration & asylum",0.077,0.055,0.099],["Pensions & welfare",0.072,0.062,0.081],["Institutions & democracy",0.064,0.05,0.077],["Digital, AI & media",0.06,0.057,0.064],["International & defence",0.056,0.042,0.069],["Health & pandemic",0.054,0.043,0.065],["Europe & sovereignty",0.051,0.031,0.071],["No theme",0.046,0.023,0.069]],
-  "v": [["Climate & energy",0.213,0.189,0.236],["Public finances",0.088,0.077,0.1],["Economy & jobs",0.085,0.074,0.095],["Immigration & asylum",0.082,0.056,0.107],["Pensions & welfare",0.08,0.065,0.095],["Institutions & democracy",0.08,0.07,0.09],["Digital, AI & media",0.074,0.036,0.111],["International & defence",0.073,0.057,0.088],["Health & pandemic",0.044,0.029,0.059],["Europe & sovereignty",0.034,0.013,0.054],["No theme",0.025,0.022,0.027]]
+ "shocks": [
+  ["2008 financial crisis","senat",0.24,-0.07,0.54,false],["2008 financial crisis","uk_commons",0.15,-0.23,0.53,false],["2008 financial crisis","us_congress",0.24,-0.10,0.58,false],
+  ["2015 refugee crisis","assemblee",-0.10,-0.36,0.17,false],["2015 refugee crisis","senat",-0.23,-0.52,0.05,false],["2015 refugee crisis","uk_commons",-0.15,-0.50,0.21,false],["2015 refugee crisis","us_congress",-0.53,-0.98,-0.07,true],
+  ["COVID-19 (2020)","assemblee",0.14,-0.07,0.36,false],["COVID-19 (2020)","senat",0.17,-0.11,0.45,false],
+  ["War in Ukraine (2022)","assemblee",-0.08,-0.33,0.16,false],["War in Ukraine (2022)","senat",0.62,0.28,0.97,true]
+ ],
+ "topicLevel": {
+  "a": [["Foreign affairs & defence",0.51,0.435,0.58],["Economy & jobs",0.097,0.05,0.146],["Immigration & asylum",0.096,-0.024,0.218],["Climate & energy",0.075,-0.013,0.165],["Health & pandemic",0.075,0.005,0.146],["Digital & AI",0.041,-0.073,0.155],["Public finances",-0.143,-0.203,-0.081],["Pensions & welfare",-0.193,-0.262,-0.122],["Europe & sovereignty",-0.226,-0.347,-0.105],["Institutions & democracy",-0.355,-0.41,-0.30]],
+  "v": [["Europe & sovereignty",0.11,0.002,0.218],["Digital & AI",0.072,-0.062,0.206],["Pensions & welfare",0.055,-0.03,0.14],["Economy & jobs",0.02,-0.038,0.078],["Climate & energy",-0.042,-0.148,0.064],["Health & pandemic",-0.055,-0.143,0.034],["Institutions & democracy",-0.10,-0.158,-0.04],["Foreign affairs & defence",-0.288,-0.388,-0.188],["Public finances",-0.32,-0.39,-0.25],["Immigration & asylum",-0.40,-0.543,-0.26]]
  },
- "themeLevel": {
-  "a": [["International & defence",0.422],["Climate & energy",0.083],["Economy & jobs",0.066],["Immigration & asylum",0.06],["Health & pandemic",0.022],["Digital, AI & media",0.016],["Europe & sovereignty",-0.098],["Public finances",-0.108],["Pensions & welfare",-0.187],["Institutions & democracy",-0.27]],
-  "v": [["Digital, AI & media",0.245],["Europe & sovereignty",0.153],["Economy & jobs",0.117],["Climate & energy",0.071],["Health & pandemic",0.036],["Pensions & welfare",0.025],["Institutions & democracy",-0.017],["International & defence",-0.176],["Immigration & asylum",-0.227],["Public finances",-0.227]]
+ "topicTrend": {
+  "a": [["Institutions & democracy",0.174,0.116,0.233],["Health & pandemic",0.135,0.055,0.217],["Immigration & asylum",0.123,-0.028,0.275],["Foreign affairs & defence",0.112,0.03,0.196],["No topic",0.11,0.093,0.126],["Digital & AI",0.11,-0.05,0.268],["Europe & sovereignty",0.092,-0.062,0.245],["Pensions & welfare",0.088,0.006,0.17],["Economy & jobs",0.047,-0.008,0.103],["Public finances",0.043,-0.023,0.109],["Climate & energy",0.04,-0.095,0.176]],
+  "v": [["Foreign affairs & defence",0.159,0.044,0.274],["Public finances",0.126,0.05,0.203],["Institutions & democracy",0.124,0.062,0.188],["No topic",0.109,0.093,0.126],["Digital & AI",0.10,-0.102,0.303],["Climate & energy",0.093,-0.057,0.244],["Health & pandemic",0.091,-0.007,0.19],["Economy & jobs",0.073,0.005,0.142],["Immigration & asylum",0.044,-0.114,0.202],["Europe & sovereignty",0.019,-0.123,0.16],["Pensions & welfare",-0.004,-0.105,0.097]]
  },
  "map": {
-  "chambers": ["uk_commons","us_congress","assemblee","senat"],
-  "themes": ["No theme","Economy & jobs","Public finances","Pensions & welfare","Immigration & asylum","Europe & sovereignty","Climate & energy","Health & pandemic","Institutions & democracy","International & defence","Digital, AI & media"],
-  "a": [[0.02,0.08,-0.05,-0.22],[0.23,0.38,0.21,0.0],[0.09,0.2,0.04,-0.18],[-0.01,0.27,-0.11,-0.31],[0.23,0.54,0.11,-0.09],[0.05,null,0.04,-0.11],[0.3,0.34,0.25,0.04],[0.12,0.44,0.16,-0.08],[0.05,-0.2,-0.01,-0.18],[0.49,0.8,0.5,0.4],[0.15,0.43,0.13,-0.03]],
-  "v": [[0.14,0.32,-0.21,-0.43],[0.16,0.25,-0.11,-0.1],[-0.24,-0.12,-0.39,-0.34],[0.0,0.24,-0.2,-0.2],[-0.16,-0.2,-0.37,-0.38],[0.18,null,-0.04,-0.04],[-0.09,0.0,-0.01,0.08],[0.02,0.24,-0.19,-0.07],[-0.07,0.04,-0.19,-0.08],[-0.09,0.06,-0.26,-0.29],[0.3,0.32,0.02,0.04]]
+  "chambers": ["assemblee","senat","uk_commons","us_congress"],
+  "topics": ["No topic","Economy & jobs","Public finances","Pensions & welfare","Health & pandemic","Climate & energy","Immigration & asylum","Foreign affairs & defence","Europe & sovereignty","Institutions & democracy","Digital & AI"],
+  "a": [[-0.04,-0.05,-0.01,-0.06],[0.29,0.32,0.15,0.38],[0.0,0.13,-0.03,0.06],[-0.03,0.0,-0.23,0.21],[0.16,0.29,0.10,0.46],[0.29,0.34,null,0.20],[0.14,0.32,0.04,0.64],[0.58,null,0.51,0.81],[-0.09,0.30,-0.23,null],[0.12,0.07,-0.37,-0.49],[0.22,null,null,null]],
+  "v": [[0.0,-0.02,0.01,0.04],[0.01,0.09,0.06,0.14],[-0.13,0.02,-0.29,-0.50],[0.03,0.08,0.01,0.31],[-0.07,0.10,-0.10,0.09],[0.13,0.17,null,-0.30],[-0.32,-0.16,-0.09,-0.85],[-0.09,null,-0.11,-0.33],[0.19,0.23,0.16,null],[0.08,0.16,-0.19,-0.20],[0.17,null,null,null]]
  },
- "chamberEffect": {
-  "a": [["us_congress",0.094,0.088,0.1],["uk_commons",0,0,0],["assemblee",-0.043,-0.05,-0.036],["senat",-0.225,-0.232,-0.218]],
-  "v": [["us_congress",0.158,0.153,0.163],["uk_commons",0,0,0],["assemblee",-0.322,-0.327,-0.317],["senat",-0.495,-0.5,-0.49]]
+ "levers": {
+  "names": ["negative framing","confrontation","'we'","negation","intensifiers","questions","'they'","emphasis","certainty","'you'","hedging","cooperation","positive framing"],
+  "assemblee": [0.27,0.13,0.13,0.14,0.05,0.04,0.04,0.00,0.01,0.00,-0.02,-0.22,-0.09],
+  "senat": [0.23,0.17,0.21,0.11,0.15,0.10,0.06,0.01,0.03,0.00,-0.05,-0.01,-0.10],
+  "uk_commons": [0.26,0.13,0.11,0.14,0.06,0.05,0.06,0.02,-0.02,-0.02,-0.05,-0.09,-0.09],
+  "us_congress": [0.22,0.18,0.14,0.16,0.04,0.03,0.01,0.02,-0.02,-0.04,-0.05,-0.08,-0.14]
  },
- "r2": {
-  "a": {"total":3.6,"rows":[["Theme",1.09,0.395],["Chamber",1.29,0.925],["Common time trend",0.185,0.043],["Chamber-specific trends",0.81,0.125],["Speech length",1.29,0.92]]},
-  "v": {"total":7.4,"rows":[["Theme",0.17,0.165],["Chamber",6.7,3.59],["Common time trend",0.84,0.055],["Chamber-specific trends",2.26,0.075],["Speech length",1.08,0.245]]}
+ "verdict": {
+  "model": [["Topic","g",[1.06,0.66,1.68],[0.42,0.25,0.81],[1.12,0.82,1.61]],["Year (common to all)","g",[0.36,0.26,0.87],[0.43,0.23,1.19],[0.30,0.20,0.82]],["Length (control)","g",[1.25,0.88,1.72],[0.12,0.04,0.33],[3.29,2.33,4.52]],["Topic × parliament","s",[0.37,0.31,0.79],[0.52,0.47,0.97],[0.43,0.37,0.75]],["Year × parliament","s",[0.82,0.81,1.77],[1.32,1.18,2.91],[0.55,0.55,1.12]]],
+  "nrc": [["Topic","g",[1.19,0.82,1.71],[0.49,0.35,0.78],[1.10,0.85,1.55]],["Year (common to all)","g",[0.24,0.17,0.61],[0.16,0.10,0.44],[0.17,0.15,0.56]],["Length (control)","g",[0.43,0.22,0.71],[0.0,0.0,0.11],[0.89,0.57,1.29]],["Parliament (level)","s",[0.40,0.14,0.76],[4.84,3.70,5.87],[4.08,2.99,4.96]],["Topic × parliament","s",[0.29,0.27,0.60],[0.44,0.41,0.77],[0.38,0.36,0.69]],["Year × parliament","s",[0.51,0.50,1.12],[0.48,0.47,1.04],[0.54,0.53,1.18]]]
  },
+ "validity": [["assemblee",0.81,0.82],["senat",0.81,0.82],["uk_commons",0.78,0.79],["us_congress",0.83,0.785]],
+ "exclamation": [["assemblee",13.5],["senat",19.4],["uk_commons",0.3],["us_congress",0.3]],
  "figures": [
-  ["07_4_courbes_par_parlement.png","Emotion per year and chamber (3-year smoothing)"],
-  ["07_4_tendance_par_parlement.png","Change per decade by chamber, at equal theme"],
-  ["06_3_decomposition_composition_interne.png","Composition versus internal change, 2007–2012 to 2020–2026"],
-  ["06_2_tendance_par_theme.png","Change per decade by theme, at equal chamber"],
-  ["06_2_courbes_par_theme.png","Emotion per year and theme (3-year smoothing)"],
-  ["06_1_emotion_par_theme_centre.png","Emotion by theme, 0 = average theme"],
-  ["06_1_emotion_par_theme.png","Emotion by theme, reference = speeches without theme"],
-  ["07_2_carte_theme_parlement.png","Emotion by theme and chamber"],
-  ["07_1_effet_parlement.png","Gap between chambers, reference = UK Commons"],
-  ["08_synthese_part_expliquee.png","What explains a speech's emotion (R²)"],
-  ["05_part_themes_par_parlement.png","Share of speeches by main theme in each chamber"]
+  ["00_validity.png","Validity check: model predictions vs. the NRC lexicon"],
+  ["01_fever_map.png","How each parliament moved over time, relative to its own average"],
+  ["02_fever_over_time.png","Fever index year by year, with 95% interval"],
+  ["03_verdict_blocks.png","What drives fever: shared by all, or specific to each parliament"],
+  ["04_levels_nrc.png","Level differences between parliaments (NRC lexicon)"],
+  ["06c_emotion_by_topic.png","Emotion by topic, same parliament and length"],
+  ["06d_trend_by_topic.png","How emotion changes within each topic, per decade"],
+  ["06e_composition_vs_tone.png","Composition versus change of tone within topics"],
+  ["06f_topic_parliament_map.png","Mean emotion by topic and parliament"],
+  ["07_common_shocks.png","Do common shocks raise the fever everywhere at once?"],
+  ["07b_synchronisation.png","Do parliaments run a fever at the same time?"],
+  ["07c_national_shocks.png","Do national shocks raise the fever only at home?"],
+  ["08_rhetorical_levers.png","Rhetorical levers that go with fever"],
+  ["09_transcription_bias.png","Transcription conventions across parliaments"]
  ]
 }
 </script>
@@ -309,10 +365,10 @@ footer{font-size:14px;color:var(--soft)}
 const CONFIG = {
   project: "Parliament Fever Barometer",
   team: "Group 58",
-  score: "",                 // best leaderboard score, e.g. "CCC 0.41"
-  model: "MLP hybrid, weak supervision",
+  score: "",                 // best leaderboard score
+  model: "V10",
   speeches: "372,812",
-  members: [                 // { name: "...", role: "..." }
+  members: [
     { name: "Danaé Deleest", role: "" },
     { name: "Jérôme Lin", role: "" },
     { name: "Ludivine Quartier", role: "" },
@@ -325,14 +381,14 @@ const CONFIG = {
 const R=JSON.parse(document.getElementById("results").textContent);
 const PN={assemblee:"France · Assemblée nationale",senat:"France · Sénat",uk_commons:"UK · House of Commons",us_congress:"US · Congress"};
 const PS={assemblee:"FR-AN",senat:"FR-Sénat",uk_commons:"UK",us_congress:"US"};
-const PC={assemblee:"#5b9cf0",senat:"#f2a93b",uk_commons:"#33c49c",us_congress:"#ff4d61"};
+const NM={assemblee:"the Assemblée nationale",senat:"the Sénat",uk_commons:"the UK Commons",us_congress:"the US Congress"};
+const PC={assemblee:"#5b9cf0",senat:"#ff7a45",uk_commons:"#33c49c",us_congress:"#f2c230"};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const pn=k=>PN[k]||k,ps=k=>PS[k]||k;
 const f=(v,d=2)=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(d);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let K="a";
-const kname=()=>K=="a"?"arousal":"valence";
+const chambers=R.chambers;
 
 /* colours */
 const probe=document.createElement("i");probe.style.display="none";document.body.append(probe);
@@ -340,177 +396,146 @@ let C={};
 function readColours(){const g=v=>{probe.style.color=`var(${v})`;const m=getComputedStyle(probe).color.match(/[\d.]+/g)||[0,0,0];return m.slice(0,3).map(Number)};C={hot:g("--hot"),cool:g("--cool"),mid:g("--mid")}}
 const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")})`;
 const ramp=t=>{t=Math.max(0,Math.min(1,t));return t<.5?mix(C.cool,C.mid,t*2):mix(C.mid,C.hot,(t-.5)*2)};
-/* for valence, negative tone is drawn hot */
-const heatOf=v=>K=="a"?v:-v;
 
-/* years and curve lookup */
-const allYears=[];{let lo=9999,hi=0;for(const k of ["a","v"])for(const p in R.curves[k]){const [s,a]=R.curves[k][p];lo=Math.min(lo,s);hi=Math.max(hi,s+a.length-1)}for(let y=lo;y<=hi;y++)allYears.push(y)}
-const cy=(p,y)=>{const c=R.curves[K][p];if(!c)return NaN;const i=y-c[0];return i>=0&&i<c[1].length?c[1][i]:NaN};
-const chambers=R.chambers;
-let year=2019;
+/* state per chart */
+const S={h:"f",d:"a",t:"a",v:"model"};
 
-/* hemicycle */
+/* ---------- hemicycle: levels (NRC) ---------- */
 const hemi=$("hemi");let seats=[];
+function heatH(v){return S.h=="v"?-v:v} /* negative tone drawn hot */
 function drawHemi(){
   const W=hemi.clientWidth,H=hemi.clientHeight;if(!W)return;
   const small=W<520,Rr=Math.min(W/2-(small?60:130),H-30),cx=W/2,cyy=H-14,rows=small?6:10,r0=Rr*(small?.5:.42);
-  const vals=chambers.flatMap(p=>allYears.map(y=>heatOf(cy(p,y)))).filter(isFinite),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.12;
-  let s=7,labels="";const rnd=()=>(s=s*16807%2147483647)/2147483647;const np=chambers.length,gap=.035;
+  const L=R.levelsNRC[S.h],mu=L.reduce((a,r)=>a+heatH(r[1]),0)/L.length,m=Math.max(...L.map(r=>Math.abs(heatH(r[1])-mu)))||1;
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const np=chambers.length,gap=.035;
   seats=[];
   for(let i=0;i<rows;i++){const rr=r0+(Rr-r0)*i/(rows-1),n=Math.floor(Math.PI*rr/(small?13:15));
     for(let j=0;j<n;j++){const a=Math.PI-(j+.5)/n*Math.PI,sec=Math.min(np-1,Math.floor((Math.PI-a)/Math.PI*np));
       const local=((Math.PI-a)/Math.PI*np)%1;if(local<gap*np/2||local>1-gap*np/2)continue;
-      seats.push({x:cx+rr*Math.cos(a),y:cyy-rr*Math.sin(a),p:chambers[sec],z:(rnd()-.5)*(hi-lo)*.3})}}
-  const sr=small?4.2:5.2;
+      seats.push({x:cx+rr*Math.cos(a),y:cyy-rr*Math.sin(a),p:chambers[sec],z:(rnd()-.5)*.35,k:j/n})}}
+  const sr=small?4.2:5.2;let labels="";
   chambers.forEach((p,k)=>{const a=Math.PI-(k+.5)/np*Math.PI,lx=cx+(Rr+16)*Math.cos(a),ly=cyy-(Rr+16)*Math.sin(a);
-    const anc=Math.cos(a)>.2?"start":Math.cos(a)<-.2?"end":"middle";
-    labels+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" style="fill:${PC[p]};font-weight:700">${esc(small?ps(p):pn(p))}</text>`});
-  hemi.innerHTML=`<g id="seats">${seats.map((d,i)=>`<circle data-i="${i}" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${sr}"/>`).join("")}</g>${labels}<text id="hy" x="${cx}" y="${cyy-r0*.38}" text-anchor="middle" style="font:800 ${small?30:60}px Archivo,sans-serif;fill:var(--ink)"></text><text id="hv" x="${cx}" y="${cyy-4}" text-anchor="middle" ${small?'display="none"':""}></text>`;
-  hemi._lo=lo-pad;hemi._hi=hi+pad;paintHemi();
+    const anc=Math.cos(a)>.2?"start":Math.cos(a)<-.2?"end":"middle",v=L.find(r=>r[0]==p)[1];
+    labels+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" style="fill:${PC[p]};font-weight:700">${esc(small?ps(p):pn(p))}</text><text x="${lx.toFixed(1)}" y="${(ly+17).toFixed(1)}" text-anchor="${anc}" style="fill:var(--ink);font-weight:600">${p=="assemblee"?(small?"ref.":"reference"):f(v)+" SD"}</text>`});
+  hemi.innerHTML=`<g id="seats">${seats.map((d,i)=>{const v=L.find(r=>r[0]==d.p)[1],t=((heatH(v)-mu)/m*.85+d.z+1)/2;return `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${sr}" fill="${ramp(t)}" style="${reduce?"":`opacity:0;animation:fadeIn .5s ${(d.k*0.8).toFixed(2)}s forwards`}"/>`}).join("")}</g>${labels}<text x="${cx}" y="${cyy-r0*.45}" text-anchor="middle" style="font:800 ${small?18:40}px Archivo,sans-serif;fill:var(--ink)">${S.h=="f"?"Fever":S.h=="a"?"Arousal":"Valence"}</text>${small?"":`<text x="${cx}" y="${cyy-6}" text-anchor="middle">level vs Assemblée, NRC</text>`}`;
+  const top=[...L].sort((a,b)=>heatH(b[1])-heatH(a[1]));
+  $("legLo").textContent=S.h=="v"?"More positive":"Calmer";$("legHi").textContent=S.h=="v"?"More negative":"Hotter";
+  $("tkHemi").textContent=S.h=="f"?"→ The Assemblée nationale runs the highest fever of the four; the US Congress and the Sénat the lowest.":S.h=="a"?"→ The US Congress and the UK Commons are the most intense chambers, the Sénat by far the calmest.":"→ The US Congress speaks in the most positive tone, half a standard deviation above the Assemblée; the Sénat is slightly more negative still.";
 }
-function paintHemi(){
-  if(hemi._lo==null||!$("hy"))return;const lo=hemi._lo,hi=hemi._hi;
-  hemi.querySelectorAll("#seats circle").forEach(c=>{const d=seats[c.dataset.i],v=heatOf(cy(d.p,year));c.setAttribute("fill",isFinite(v)?ramp((v+d.z-lo)/(hi-lo)):"var(--line)")});
-  const k=chambers.filter(p=>isFinite(cy(p,year))).length;
-  $("hy").textContent=year;$("hv").textContent=k<chambers.length?`${k} of ${chambers.length} chambers on record this year`:`all ${chambers.length} chambers on record`;$("year").value=year;
-}
-let anim;
-function play(){clearInterval(anim);if(reduce){year=2019;paintHemi();return}
-  let i=0;year=allYears[0];paintHemi();anim=setInterval(()=>{i++;if(i>=allYears.length||allYears[i]>2019){clearInterval(anim);return}year=allYears[i];paintHemi()},130)}
 
-/* line chart of chambers */
-function drawPL(){
-  const svg=$("pl"),tip=$("plTip"),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
-  const small=W<520,L=46,Rm=small?70:150,T=14,B=26;
-  const all=chambers.flatMap(p=>allYears.map(y=>cy(p,y))).filter(isFinite);let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
-  const x=v=>L+(v-allYears[0])/(allYears[allYears.length-1]-allYears[0])*(W-L-Rm),y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
-  const st=[.05,.1,.2,.25].find(s=>(hi-lo)/s<=6)||.5;
-  let o="";for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){const vv=+v.toFixed(3);o+=`<line x1="${L}" x2="${W-Rm}" y1="${y(vv)}" y2="${y(vv)}" stroke="${vv==0?"var(--soft)":"var(--line)"}"/><text x="${L-6}" y="${y(vv)+4}" text-anchor="end">${vv.toFixed(2)}</text>`}
-  const xs=small?10:5;allYears.forEach(yy=>{if(yy%xs==0)o+=`<text x="${x(yy)}" y="${H-6}" text-anchor="middle">${yy}</text>`});
-  const gx=x(2022.9);o+=`<line x1="${gx}" x2="${gx}" y1="${T}" y2="${H-B}" stroke="var(--soft)" stroke-dasharray="2 4"/><text x="${gx-4}" y="${T+12}" text-anchor="end">ChatGPT</text>`;
+/* ---------- trajectory scatter ---------- */
+function drawTraj(){
+  const svg=$("traj"),tip=$("trajTip"),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const small=W<520,L=small?40:56,Rm=small?14:150,T=14,B=40;
+  const x0=-0.013,x1=0.018,y0=-0.012,y1=0.016,X=v=>L+(v-x0)/(x1-x0)*(W-L-Rm),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+  let o=`<rect x="${X(x0)}" y="${Y(y1)}" width="${X(0)-X(x0)}" height="${Y(0)-Y(y1)}" fill="rgba(255,77,97,.10)"/><text x="${X(x0)+10}" y="${Y(y1)+20}" style="fill:var(--hot);font-weight:700">Fever zone</text><text x="${X(x0)+10}" y="${Y(y1)+37}" style="fill:var(--hot)">more intense, more negative</text>`;
+  for(let v=-0.01;v<=0.0151;v+=0.005){const vv=+v.toFixed(3);o+=`<line x1="${X(vv)}" x2="${X(vv)}" y1="${T}" y2="${H-B}" stroke="${vv==0?"var(--soft)":"var(--line)"}" ${vv==0?'stroke-dasharray="4 4"':""}/>`;if(!small||vv%0.01==0)o+=`<text x="${X(vv)}" y="${H-B+18}" text-anchor="middle">${vv.toFixed(3)}</text>`}
+  for(let v=-0.01;v<=0.0151;v+=0.005){const vv=+v.toFixed(3);o+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(vv)}" y2="${Y(vv)}" stroke="${vv==0?"var(--soft)":"var(--line)"}" ${vv==0?'stroke-dasharray="4 4"':""}/><text x="${L-6}" y="${Y(vv)+4}" text-anchor="end">${vv.toFixed(3)}</text>`}
+  o+=`<text x="${(L+W-Rm)/2}" y="${H-4}" text-anchor="middle">← more negative · valence · more positive →</text><text transform="translate(12 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">← calmer · arousal · more intense →</text>`;
+  o+=`<defs>${chambers.map(p=>`<marker id="ar-${p}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${PC[p]}"/></marker>`).join("")}</defs>`;
   const ends=[];
-  for(const p of chambers){const pts=allYears.map(yy=>[yy,cy(p,yy)]).filter(q=>isFinite(q[1]));if(!pts.length)continue;
-    o+=`<path d="M${pts.map(q=>x(q[0]).toFixed(1)+","+y(q[1]).toFixed(1)).join("L")}" fill="none" stroke="${PC[p]}" stroke-width="3" stroke-linejoin="round"/>`;
-    const e=pts[pts.length-1];o+=`<circle cx="${x(e[0])}" cy="${y(e[1])}" r="4.5" fill="${PC[p]}"/>`;ends.push({p,x:x(e[0]),y:y(e[1])})}
-  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
-  for(const e of ends)o+=`<text x="${e.x+8}" y="${e.y+4}" style="fill:${PC[e.p]};font-weight:600">${esc(small?ps(e.p):pn(e.p).replace("France · ",""))}</text>`;
-  o+=`<line class="cross" y1="${T}" y2="${H-B}" stroke="var(--soft)" opacity="0"/><rect x="${L}" y="${T}" width="${W-L-Rm}" height="${H-T-B}" fill="transparent"/>`;
+  chambers.forEach((p,ci)=>{const pts=R.trajectory[p].map((q,i)=>q&&{x:q[0],y:q[1],i}).filter(Boolean);
+    const d="M"+pts.map(q=>X(q.x).toFixed(1)+","+Y(q.y).toFixed(1)).join("L");
+    o+=`<path d="${d}" fill="none" stroke="${PC[p]}" stroke-width="2.5" marker-end="url(#ar-${p})" pathLength="100" style="${reduce?"":`stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.6s ${(ci*0.3).toFixed(1)}s forwards`}"/>`;
+    pts.forEach(q=>{o+=`<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="${3+q.i*2}" fill="${PC[p]}" stroke="var(--bg)" stroke-width="1.5" data-p="${p}" data-i="${q.i}"/>`});
+    const e=pts[pts.length-1];ends.push({p,x:X(e.x),y:Y(e.y)})});
+  if(!small){ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
+    for(const e of ends)o+=`<text x="${W-Rm+14}" y="${e.y+4}" style="fill:${PC[e.p]};font-weight:700">${esc({assemblee:"Assemblée",senat:"Sénat",uk_commons:"UK Commons",us_congress:"US Congress"}[e.p])}</text>`}
+  else{o+=`<text x="${L+6}" y="${H-B-8}">${chambers.map(p=>ps(p)).join(" · ")}</text>`}
   svg.innerHTML=o;
-  svg.onmousemove=e=>{const b=svg.getBoundingClientRect(),mx=e.clientX-b.left;const yy=allYears.reduce((a,c)=>Math.abs(x(c)-mx)<Math.abs(x(a)-mx)?c:a);
-    const cr=svg.querySelector(".cross");cr.setAttribute("x1",x(yy));cr.setAttribute("x2",x(yy));cr.setAttribute("opacity",1);
-    const l=chambers.map(p=>[ps(p),cy(p,yy)]).filter(q=>isFinite(q[1])).sort((a,b)=>b[1]-a[1]);
-    tip.textContent=yy+" · "+(l.length?l.map(q=>`${q[0]} ${f(q[1])}`).join(" · "):"no data");tip.style.opacity=1;
-    tip.style.left=Math.max(4,Math.min(mx+12,b.width-tip.offsetWidth-4))+"px";tip.style.top="0px"};
-  svg.onmouseleave=()=>{tip.style.opacity=0;svg.querySelector(".cross")?.setAttribute("opacity",0)};
+  svg.onmousemove=e=>{const c=e.target.closest("circle[data-p]");if(!c){tip.style.opacity=0;return}const p=c.dataset.p,i=+c.dataset.i,q=R.trajectory[p][i],b=svg.getBoundingClientRect();
+    tip.textContent=`${ps(p)} · ${R.trajectory.periods[i]}: valence ${f(q[0],3)}, arousal ${f(q[1],3)}`;tip.style.opacity=1;tip.style.left=Math.max(4,Math.min(e.clientX-b.left+12,b.width-tip.offsetWidth-4))+"px";tip.style.top=(e.clientY-b.top-34)+"px"};
+  svg.onmouseleave=()=>tip.style.opacity=0;
 }
 
-/* dot + interval rows */
-function dotRows(el,rows,{label=r=>r[0],color=()=>"var(--hot)"}={}){
-  const xs=rows.flatMap(r=>[r[1],r[2]??r[1],r[3]??r[1]]).concat(0);let lo=Math.min(...xs),hi=Math.max(...xs);const pd=(hi-lo)*.06||.01;lo-=pd;hi+=pd;
+/* ---------- generic dot rows ---------- */
+function dotRows(el,rows,{label=r=>esc(r[0]),color=()=>"var(--hot)",hollow=()=>false,dp=2}={}){
+  const xs=rows.filter(r=>!r.grp).flatMap(r=>[r[1],r[2]??r[1],r[3]??r[1]]).concat(0);let lo=Math.min(...xs),hi=Math.max(...xs);const pd=(hi-lo)*.06||.01;lo-=pd;hi+=pd;
   const X=v=>(v-lo)/(hi-lo)*100;
-  $(el).innerHTML=rows.map(r=>`<div class="row"><span class="lab">${esc(label(r))}</span><span class="track"><span class="z" style="left:${X(0)}%"></span>${r[2]!=null&&r[3]!=null&&r[3]>r[2]?`<span class="ci" style="left:${X(r[2])}%;width:${X(r[3])-X(r[2])}%"></span>`:""}<span class="dot" style="left:${X(r[1])}%;background:${color(r)}"></span></span><span class="val">${f(r[1])}</span></div>`).join("");
+  $(el).innerHTML=rows.map(r=>r.grp?`<div class="row grp"><span>${esc(r.grp)}</span></div>`:`<div class="row"><span class="lab">${label(r)}</span><span class="track"><span class="z" style="left:${X(0)}%"></span>${r[3]>r[2]?`<span class="ci" style="left:${X(r[2])}%;width:${X(r[3])-X(r[2])}%"></span>`:""}<span class="dot${hollow(r)?" o":""}" style="left:${X(r[1])}%;background:${color(r)};color:${color(r)}"></span></span><span class="val">${f(r[1],dp)}</span></div>`).join("");
 }
+
+/* ---------- decomposition ---------- */
 function drawDecomp(){
-  const rows=R.decomposition[K],xs=rows.flatMap(r=>[r[1],r[1]+r[2],r[3],0]);let lo=Math.min(...xs),hi=Math.max(...xs);const pd=(hi-lo)*.06;lo-=pd;hi+=pd;const X=v=>(v-lo)/(hi-lo)*100;
+  const rows=R.decomposition[S.d],xs=rows.flatMap(r=>[r[2],r[2]+r[3],r[4],0]);let lo=Math.min(...xs),hi=Math.max(...xs);const pd=(hi-lo)*.06;lo-=pd;hi+=pd;const X=v=>(v-lo)/(hi-lo)*100;
   const seg=(a,b,c)=>`<span class="bar" style="left:${Math.min(X(a),X(b))}%;width:${Math.abs(X(b)-X(a))}%;background:${c}"></span>`;
-  $("decomp").innerHTML=rows.map(r=>`<div class="row"><span class="lab">${esc(PN[r[0]]?ps(r[0]):r[0])}</span><span class="track"><span class="z" style="left:${X(0)}%"></span>${seg(0,r[1],"var(--comp)")}${seg(r[1],r[1]+r[2],"var(--hot)")}<span class="dot" style="left:${X(r[3])}%;background:var(--ink);width:10px;height:10px;margin-left:-5px;top:6px"></span></span><span class="val">${f(r[3])}</span></div>`).join("");
-}
-function drawR2(){
-  const d=R.r2[K],m=Math.max(...d.rows.map(r=>r[1]));
-  $("r2Sub").textContent=`Share of the variation in ${kname()} explained, in %. All factors together: R² = ${d.total}%. "Unique" is what a factor adds once all others are known.`;
-  $("r2").innerHTML=d.rows.map(r=>`<div class="row"><span class="lab">${esc(r[0])}</span><span class="track"><span class="bar lt" style="left:0;width:${r[1]/m*100}%;background:var(--hot)"></span><span class="bar" style="left:0;width:${r[2]/m*100}%;background:var(--hot);height:9px"></span></span><span class="val">${r[2].toFixed(2)} / ${r[1].toFixed(2)}</span></div>`).join("");
-}
-function drawMap(){
-  const M=R.map,vals=M[K].flat().filter(v=>v!=null),m=Math.max(...vals.map(Math.abs));
-  const head=`<thead><tr><th>Theme</th>${M.chambers.map(p=>`<th style="color:${PC[p]}">${esc(ps(p))}</th>`).join("")}</tr></thead>`;
-  const body=M.themes.map((t,i)=>`<tr><td class="lab">${esc(t)}</td>${M[K][i].map(v=>{if(v==null)return `<td style="background:var(--panel);color:var(--soft)">n/a</td>`;const tt=(heatOf(v)/m+1)/2,strong=Math.abs(v)/m>.55;return `<td style="background:${ramp(tt)};color:#fff;font-weight:${strong?600:400}">${f(v)}</td>`}).join("")}</tr>`).join("");
-  $("map").innerHTML=head+`<tbody>${body}</tbody>`;
+  $("decomp").innerHTML=rows.map(r=>`<div class="row"><span class="lab">${esc(PN[r[0]]?ps(r[0]):r[0])}${r[1]?`<small>${esc(r[1])}</small>`:""}</span><span class="track"><span class="z" style="left:${X(0)}%"></span>${seg(0,r[2],"var(--comp)")}${seg(r[2],r[2]+r[3],"var(--hot)")}<span class="dot" style="left:${X(r[4])}%;background:var(--ink);width:10px;height:10px;margin-left:-5px;top:6px"></span></span><span class="val">${f(r[4])}</span></div>`).join("");
+  const m=rows[0],share=Math.round(m[3]/m[4]*100),top=[...rows.slice(1)].sort((a,b)=>b[4]-a[4])[0],neg=rows.slice(1).filter(r=>r[4]<0);
+  $("tkDec").textContent=S.d=="a"?`→ On average, ${share}% of the rise in intensity happens inside topics; ${NM[top[0]]} rises most (${f(top[4])} SD).`:`→ Tone grew more positive in three chambers, again inside topics (${share}% on average)${neg.length?`; only ${NM[neg[0][0]]} turned slightly more negative (${f(neg[0][4])}).`:"."}`;
 }
 
-/* one-sentence takeaways, recomputed for each dimension */
-function takeaways(ct,tt,lv,ratio){
-  const A=K=="a",byP=k=>ct.find(r=>r[0]==k)[1],NM={assemblee:"the Assemblée nationale",senat:"the Sénat",uk_commons:"the UK Commons",us_congress:"the US Congress"},nm=k=>NM[k]||k,cap=t=>t[0].toUpperCase()+t.slice(1);
-  const last=p=>{const c=R.curves[K][p];return c[1][c[1].length-1]};
-  if(A){$("tkTrend").textContent=`→ The Assemblée nationale jumps from ${f(cy("assemblee",2019))} to ${f(last("assemblee"))} after 2019, the steepest climb on the chart, and it starts before ChatGPT. The Sénat stays the calmest chamber throughout.`}
-  else{const m=chambers.map(p=>({p,v:R.curves.v[p][1].reduce((a,b)=>a+b,0)/R.curves.v[p][1].length})).sort((a,b)=>b.v-a.v);
-    $("tkTrend").textContent=`→ Two worlds: ${nm(m[0].p)} and ${nm(m[1].p)} speak in a clearly more positive tone than ${nm(m[2].p)} and ${nm(m[3].p)}, and the gap holds for 30 years.`}
-  const fr=Math.min(byP("assemblee"),byP("senat"))/byP("uk_commons");
-  $("tkPT").textContent=A?`→ At equal theme, both French chambers warm about ${Math.round(fr)}× faster than the UK, while the US barely moves.`:`→ All four chambers drift slightly towards a more positive tone, the French ones fastest.`;
-  const dec=R.decomposition[K].filter(r=>r[0]!="All chambers"),maxc=Math.max(...dec.map(r=>Math.abs(r[1]))),neg=dec.filter(r=>r[3]<0).map(r=>nm(r[0]));
-  $("tkDec").textContent=`→ The orange part stays tiny (at most ${maxc.toFixed(3)} SD): chambers did not change subject, they changed tone within each subject.`+(neg.length?` In ${neg.join(", ")}, that tone grew more negative.`:"");
-  const allPos=R.themeTrend[K].every(r=>r[2]>0);
-  $("tkTT").textContent=`→ ${allPos?"Every interval sits right of zero: all themes move the same way.":"Most themes move the same way."} ${tt[0][0]} changes fastest (${f(tt[0][1])} per decade), ${tt[tt.length-1][0]} slowest.`;
-  $("tkTL").textContent=A?`→ ${lv[0][0]} is by far the most intense theme (${f(lv[0][1])}); ${lv[lv.length-1][0]} is the calmest (${f(lv[lv.length-1][1])}).`:`→ ${lv[0][0]} carries the most positive tone; ${lv[lv.length-1][0]} and ${lv[lv.length-2][0]} the most negative.`;
-  const M=R.map,cnt={},low={};M[K].forEach(row=>{if(row.some(v=>v==null))return;const mx=row.indexOf(Math.max(...row)),mn=row.indexOf(Math.min(...row));cnt[mx]=(cnt[mx]||0)+1;low[mn]=(low[mn]||0)+1});
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0],bot=Object.entries(low).sort((a,b)=>b[1]-a[1])[0],nr=M[K].filter(r=>!r.includes(null)).length;
-  $("tkMap").textContent=`→ Read down the columns: ${nm(M.chambers[top[0]])} is the ${A?"most intense":"most positive"} chamber on ${top[1]} of ${nr} themes, ${nm(M.chambers[bot[0]])} the ${A?"calmest":"most negative"} on ${bot[1]}. The colour changes more from column to column than from row to row.`;
-  $("tkR2").textContent=`→ Once everything else is known, the chamber adds ${ratio>=10?Math.round(ratio):ratio.toFixed(1)}× more than the theme. Yet all factors together explain only ${R.r2[K].total}%: each speech keeps its own voice.`;
-  const pe=R.chamberEffect[K],hi=pe[0],lo=pe[pe.length-1];
-  $("tkPE").textContent=`→ At equal theme and length, speeches in ${nm(hi[0])} are ${f(hi[1])} SD ${A?"more intense":"more positive"} than in the UK Commons, those in ${nm(lo[0])} ${f(lo[1])} SD.`;
+/* ---------- shocks ---------- */
+function drawShocks(){
+  const rows=[];let last="";for(const s of R.shocks){if(s[0]!=last){rows.push({grp:s[0]});last=s[0]}rows.push([s[1],s[2],s[3],s[4],s[5]])}
+  dotRows("shockRows",rows,{label:r=>esc(ps(r[0])),color:r=>PC[r[0]],hollow:r=>!r[4]});
+  const sig=R.shocks.filter(s=>s[5]),n=R.shocks.length;
+  $("tkShock").textContent=`→ Only ${sig.length} of ${n} chamber-crisis pairs move significantly, in opposite directions: ${sig.map(s=>`${ps(s[1])} ${f(s[2])} after ${s[0].replace(/ \(\d+\)/,"")}`).join(", ")}.`;
 }
 
-/* text */
-function writeText(){
-  const ct=[...R.chamberTrend[K]].sort((a,b)=>b[1]-a[1]),tt=[...R.themeTrend[K]].filter(r=>r[0]!="No theme").sort((a,b)=>b[1]-a[1]);
-  const an=R.decomposition[K].find(r=>r[0]=="assemblee"),intShare=Math.round(an[2]/an[3]*100);
-  const r2=R.r2[K].rows,ch=r2.find(r=>r[0]=="Chamber")[2],th=r2.find(r=>r[0]=="Theme")[2],ratio=ch/th;
-  const lv=[...R.themeLevel[K]].sort((a,b)=>b[1]-a[1]);
-  const ptop=pn(ct[0][0]).replace("France · ","");
-  $("kpis").innerHTML=[
-    [f(ct[0][1]),`SD per decade in ${kname()}, ${ptop}: the fastest`,"hot"],
-    [intShare+"%",`of the Assemblée's change happens within themes`,""],
-    [(ratio>=10?Math.round(ratio):ratio.toFixed(1))+"×",`more ${kname()} explained by the chamber than by the theme`,""]
-  ].map(k=>`<div class="kpi ${k[2]}"><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join("");
-  takeaways(ct,tt,lv,ratio);
-  $("trendTitle").textContent=K=="a"?"The French chambers heat up fastest":"At equal theme, tone drifts slightly more positive in every chamber";
-  $("ptSub").textContent=`How much ${kname()} changes in 10 years, in standard deviations, with its 95% interval.`;
-  $("topicTitle").textContent=K=="a"?`All ten themes are heating up, ${tt[0][0].toLowerCase()} fastest`:`Every theme moves the same way, ${tt[0][0].toLowerCase()} most`;
-  $("chTitle").textContent=`The chamber matters ${ratio>=10?Math.round(ratio):ratio.toFixed(1)} times more than the topic`;
-  $("legLo").textContent=K=="a"?"Calmer":"More positive";$("legHi").textContent=K=="a"?"More aroused":"More negative";
-  const a=R,ctA=[...a.chamberTrend.a].sort((x,y)=>y[1]-x[1]),dec=a.decomposition.a,anA=dec.find(r=>r[0]=="assemblee"),seA=dec.find(r=>r[0]=="senat");
-  const r2a=a.r2.a.rows,r2v=a.r2.v.rows,g=(rs,n)=>rs.find(r=>r[0]==n)[2];
-  const tA=[...a.themeTrend.a].filter(r=>r[0]!="No theme").sort((x,y)=>y[1]-x[1]),tV=a.themeTrend.v.find(r=>r[0]==tA[0][0]),lA=[...a.themeLevel.a].sort((x,y)=>y[1]-x[1]);
-  const cards=[
-    {big:f(ctA[0][1])+" SD",title:"Every chamber is heating up",text:`Per decade at equal theme, arousal rises by ${f(ctA[0][1])} SD in the ${pn(ctA[0][0]).replace("France · ","")}, ${f(ctA[1][1])} in the ${pn(ctA[1][0]).replace("France · ","")}, ${f(ctA[2][1])} in the UK and only ${f(ctA[3][1],3)} in the US.`},
-    {big:Math.round(anA[2]/anA[3]*100)+"%",title:"It is the tone, not the topics",text:`Between 2007–2012 and 2020–2026, ${f(anA[3])} SD of the Assemblée's rise in arousal happens within themes; a shift in topics adds only ${f(anA[1],3)}. Same in the Sénat (${f(seA[2])} of ${f(seA[3])}).`},
-    {big:(g(r2a,"Chamber")/g(r2a,"Theme")).toFixed(1)+"×",title:"The chamber beats the topic",text:`The chamber's unique share of arousal is ${g(r2a,"Chamber").toFixed(2)}% against ${g(r2a,"Theme").toFixed(2)}% for the theme. For valence the gap is ${Math.round(g(r2v,"Chamber")/g(r2v,"Theme"))}×: institutional culture sets the tone.`},
-    {big:tA[0][0].split(" ")[0],title:`${tA[0][0]} heats up fastest`,text:`${f(tA[0][1],3)} SD per decade in arousal and ${f(tV[1],3)} in valence, the largest of all themes. ${lA[0][0]} remains the most charged theme overall (${f(lA[0][1])} SD above the average theme).`}
-  ];
-  $("cards").innerHTML=cards.map(c=>`<div class="card"><strong>${esc(c.big)}</strong><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`).join("");
-  $("r2a").textContent=R.r2.a.total;$("r2v").textContent=R.r2.v.total;
+/* ---------- topics ---------- */
+function drawTopics(){
+  const lv=R.topicLevel[S.t],tr=R.topicTrend[S.t];
+  dotRows("tlevel",lv,{color:r=>r[1]>=0?(S.t=="a"?"var(--hot)":"var(--cool)"):(S.t=="a"?"var(--cool)":"var(--hot)")});
+  dotRows("ttrend",tr,{color:r=>r[2]>0?"var(--hot)":"var(--soft)",hollow:r=>!(r[2]>0||r[3]<0)});
+  const sig=tr.filter(r=>r[2]>0).length;
+  $("tkTL").textContent=S.t=="a"?`→ Defence is by far the most intense topic (${f(lv[0][1])}); institutions & democracy the calmest (${f(lv[lv.length-1][1])}).`:`→ Immigration, public finances and defence carry the most negative tone; Europe the most positive.`;
+  $("tkTT").textContent=`→ Every point sits right of zero or close to it, and ${sig} of ${tr.length} are clearly positive: ${S.t=="a"?"intensity rises across topics":"tone turns more positive across topics"}, ${tr[0][0].toLowerCase()} fastest.`;
+  const M=R.map,K=S.t,maxCol={};M[K].forEach(row=>{const vals=row.map((v,i)=>[v,i]).filter(x=>x[0]!=null);if(vals.length<2)return;const pick=K=="a"?vals.sort((a,b)=>b[0]-a[0])[0]:vals.sort((a,b)=>a[0]-b[0])[0];maxCol[pick[1]]=(maxCol[pick[1]]||0)+1});
+  const top=Object.entries(maxCol).sort((a,b)=>b[1]-a[1])[0];
+  const vals=M[K].flat().filter(v=>v!=null),m=Math.max(...vals.map(Math.abs));
+  $("map").innerHTML=`<thead><tr><th>Topic</th>${M.chambers.map(p=>`<th style="color:${PC[p]}">${esc(ps(p))}</th>`).join("")}</tr></thead><tbody>`+M.topics.map((t,i)=>`<tr><td class="lab">${esc(t)}</td>${M[K][i].map(v=>v==null?`<td style="background:var(--panel);color:var(--soft)">n&lt;30</td>`:`<td style="background:${ramp(((K=="v"?-v:v)/m+1)/2)};font-weight:${Math.abs(v)/m>.55?600:400}">${f(v)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+  $("tkMap").textContent=K=="a"?`→ The US Congress is the most intense chamber on ${top[1]} topics, with defence (${f(M.a[7][3])}) and immigration (${f(M.a[6][3])}) running hottest; institutions calm the UK and US chambers.`:`→ The US Congress is the most negative chamber on ${top[1]} topics, immigration at ${f(M.v[6][3])}; Europe is discussed positively wherever it is measured.`;
 }
+
+/* ---------- levers ---------- */
+function drawLevers(){
+  const L=R.levers,m=Math.max(...chambers.flatMap(p=>L[p].map(Math.abs)));
+  $("lev").innerHTML=`<thead><tr><th>Chamber</th>${L.names.map(n=>`<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>`+chambers.map(p=>`<tr><td class="lab" style="color:${PC[p]};font-weight:600">${esc(ps(p))}</td>${L[p].map(v=>`<td style="background:${ramp((v/m+1)/2)};font-weight:${Math.abs(v)/m>.55?600:400}">${f(v)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+}
+
+/* ---------- verdict ---------- */
+function drawVerdict(){
+  const rows=R.verdict[S.v],mx=Math.max(...rows.flatMap(r=>[r[2][2],r[3][2],r[4][2]])),X=v=>v/mx*100;
+  const cols=["var(--fev)","var(--val)","var(--aro)"],names=["Fever","Valence","Arousal"];
+  let html="",prev="g";
+  rows.forEach(r=>{if(r[1]!=prev){html+=`<div style="border-top:1px dashed var(--soft);margin:6px 0;font-size:13px;color:var(--soft);padding-top:4px">Specific to each parliament</div>`;prev=r[1]}
+    html+=`<div class="row" style="align-items:start;grid-template-columns:minmax(0,11em) minmax(0,1fr) 9em"><span class="lab" style="padding-top:4px">${esc(r[0])}</span><span>${[2,3,4].map((k,i)=>`<span class="track" style="display:block;height:14px;margin:3px 0"><span class="bar" style="top:2px;height:10px;left:0;width:${X(r[k][0])}%;background:${cols[i]}"></span><span class="ci" style="top:6px;left:${X(r[k][1])}%;width:${Math.max(.5,X(r[k][2])-X(r[k][1]))}%"></span></span>`).join("")}</span><span class="val" style="font-size:13px;line-height:20px">${[2,3,4].map((k,i)=>`<span style="color:${cols[i]}">${r[k][0].toFixed(2)}%</span>`).join("<br>")}</span></div>`});
+  $("verdictRows").innerHTML=`<div style="font-size:13px;color:var(--soft);margin-bottom:4px">Shared by all parliaments</div>`+html;
+  $("tkVer").textContent=S.v=="model"?"→ Within each parliament, topic and speech length explain the most, and parliament-specific timing (year × parliament) weighs more than the common year. For fever the evidence leans neither way: undecided.":"→ With raw lexicon levels, the parliament itself explains 4.8% of valence and 4.1% of arousal, far more than any shared factor: tone is institutional.";
+}
+
+/* ---------- method blocks ---------- */
+function drawMethod(){
+  $("valid").innerHTML=R.validity.map(r=>`<div class="row"><span class="lab">${esc(ps(r[0]))}</span><span>${[[r[1],"var(--val)"],[r[2],"var(--aro)"]].map(([v,c])=>`<span class="track" style="display:block;height:12px;margin:3px 0"><span class="bar" style="top:1px;height:10px;left:0;width:${v*100}%;background:${c}"></span></span>`).join("")}</span><span class="val" style="font-size:13px;line-height:18px">${r[1].toFixed(2)}<br>${r[2].toFixed(2)}</span></div>`).join("");
+  const mx=Math.max(...R.exclamation.map(r=>r[1]));
+  $("excl").innerHTML=R.exclamation.map(r=>`<div class="row"><span class="lab">${esc(ps(r[0]))}</span><span class="track"><span class="bar" style="left:0;width:${Math.max(.6,r[1]/mx*100)}%;background:${PC[r[0]]}"></span></span><span class="val">${r[1]}%</span></div>`).join("");
+  $("specs").innerHTML=[["Speeches analysed",CONFIG.speeches],["Chambers",chambers.length],["Topics",10],["Years","1988–2026"],["Leaderboard score",CONFIG.score],["Model",CONFIG.model]].filter(x=>x[1]).map(s=>`<div><span>${s[0]}</span><strong>${esc(s[1])}</strong></div>`).join("");
+}
+
+/* ---------- static text ---------- */
 function writeStatic(){
   $("brand").textContent=CONFIG.project;$("teamName").textContent=CONFIG.team;
-  $("specs").innerHTML=[["Speeches analysed",CONFIG.speeches],["Chambers",chambers.length],["Themes",10],["Years",allYears[0]+"–"+allYears[allYears.length-1]],["Leaderboard score",CONFIG.score],["Model",CONFIG.model]].filter(x=>x[1]).map(s=>`<div><span>${s[0]}</span><strong>${esc(s[1])}</strong></div>`).join("");
-  $("people").innerHTML=CONFIG.members.length?CONFIG.members.map(m=>`<li><strong>${esc(m.name)}</strong><span>${esc(m.role||"")}</span></li>`).join(""):"";
+  $("people").innerHTML=CONFIG.members.map(m=>`<li><strong>${esc(m.name)}</strong>${m.role?`<span>${esc(m.role)}</span>`:""}</li>`).join("");
   const L=CONFIG.links;$("links").innerHTML=[["paper","Scientific paper"],["whitebook","White Book"],["video","Video"],["code","Code on GitHub"]].filter(([k])=>L[k]).map(([k,t])=>`<a href="${esc(L[k])}">${t}</a>`).join("");
+  const d=R.decomposition.a[0],L4=R.verdict.nrc.find(r=>r[0]=="Parliament (level)");
+  $("kpis").innerHTML=[[f(d[4])+" SD","average rise in intensity within a chamber, "+Math.round(d[3]/d[4]*100)+"% of it inside topics","hot"],["r = −0.02","correlation between chambers' ups and downs: no common rhythm",""],[L4[3][0].toFixed(1)+"%","of tone (valence) explained by the chamber alone, 10× the topic",""]].map(k=>`<div class="kpi ${k[2]}"><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join("");
 }
-function drawAll(){readColours();drawHemi();drawPL();drawMap();
-  dotRows("ptrend",[...R.chamberTrend[K]].sort((a,b)=>b[1]-a[1]),{label:r=>pn(r[0]),color:r=>PC[r[0]]});
-  dotRows("ttrend",R.themeTrend[K]);
-  dotRows("tlevel",[...R.themeLevel[K]].sort((a,b)=>b[1]-a[1]),{color:r=>heatOf(r[1])>=0?"var(--hot)":"var(--cool)"});
-  dotRows("peff",R.chamberEffect[K],{label:r=>pn(r[0])+(r[0]=="uk_commons"?" (reference)":""),color:r=>PC[r[0]]});
-  drawDecomp();drawR2();writeText()}
 
-/* lightbox for the original figures */
+/* ---------- lightbox ---------- */
 const caps=Object.fromEntries(R.figures);let lastBtn=null;
 function openFig(fn,btn){lastBtn=btn;$("lbImg").src="figures/"+fn;$("lbImg").alt=caps[fn]||"";$("lbCap").textContent=caps[fn]||"";$("lbOpen").href="figures/"+fn;$("lb").classList.add("on");$("lbX").focus()}
 function closeFig(){$("lb").classList.remove("on");lastBtn&&lastBtn.focus()}
+
+/* ---------- toggles ---------- */
+function bindSeg(attr,key,fn){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.addEventListener("click",()=>{S[key]=b.dataset[attr];document.querySelectorAll(`[data-${attr}]`).forEach(x=>x.setAttribute("aria-pressed",x.dataset[attr]==S[key]));fn()}))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fig]");if(b){openFig(b.dataset.fig,b);return}if(e.target.id=="lb"||e.target.id=="lbX")closeFig()});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("lb").classList.contains("on"))closeFig()});
 
-/* boot */
-writeStatic();
-const yr=$("year");yr.min=allYears[0];yr.max=allYears[allYears.length-1];yr.step=1;
-yr.addEventListener("input",()=>{clearInterval(anim);year=+yr.value;paintHemi()});
-$("play").addEventListener("click",play);
-const setK=k=>{K=k;$("kA").setAttribute("aria-pressed",k=="a");$("kV").setAttribute("aria-pressed",k=="v");drawAll()};
-$("kA").addEventListener("click",()=>setK("a"));$("kV").addEventListener("click",()=>setK("v"));
-drawAll();
-const ro=new ResizeObserver(()=>{drawHemi();drawPL()});ro.observe(hemi);ro.observe($("pl"));
-const mo=new MutationObserver(drawAll);mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawAll);
-play();
+/* ---------- boot ---------- */
+const st=document.createElement("style");st.textContent="@keyframes fadeIn{to{opacity:1}}@keyframes draw{to{stroke-dashoffset:0}}";document.head.append(st);
+readColours();writeStatic();drawMethod();drawLevers();drawShocks();drawDecomp();drawTopics();drawVerdict();drawHemi();drawTraj();
+bindSeg("h","h",drawHemi);bindSeg("d","d",drawDecomp);bindSeg("t","t",drawTopics);bindSeg("v","v",drawVerdict);
+const ro=new ResizeObserver(()=>{drawHemi();drawTraj()});ro.observe(hemi);ro.observe($("traj"));
 }
 </script>
 </body>
